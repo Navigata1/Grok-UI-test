@@ -1,0 +1,150 @@
+# HANDOFF: IDC video suite, W31 round 4, cross-suite fixes, video wave and P0 reconciliation
+
+Generated: 2026-11-02T13:00Z
+Focus: the four-app suite (Production Lab, RenderBrief, Video Editor, Channel Booster Desk). Round 4 of the W31 visual gauntlet is near sign-off. The video-derived feature wave and the P0 reconciliation follow it.
+
+## 1. Goal
+
+Three things, in order:
+1. Drive round 4 of the W31 visual gauntlet to auditor sign-off across all four apps. The auditors are the blind critics, the per-app verifiers and the cross-suite critic. Merge the work, then give the owner a score report across the surfaces.
+2. Fold the owner's two-video research handoff into the suite as proposals and builds, held in draft PRs.
+3. Reconcile the older open functional PRs with the current mains, also as draft PRs.
+
+## 2. Background and hard constraints
+
+- **Repos.** All are private, owner `Navigata1`:
+  - `production-lab`
+  - `renderbrief`
+  - `video-editor`
+  - `channel-booster`
+
+  In the old session's container they were cloned at `/home/user/<repo>`. A new session must clone them fresh. This repo, `grok-ui-test`, holds only this handoff.
+- **Merge authority, in two parts.** The owner authorized merging round-4 gauntlet work in the old session ("once all 4 are green merge them"). That includes the cross-suite SX fixes, which are part of round 4's sign-off.
+  - **Video-derived work and P0 reconciliation are draft-PR only.** The owner's research handoff explicitly holds new merges until a new direct instruction. Don't mark ready, auto-merge or merge those.
+- **The never-list.** It is binding, and its full text is in `rules/round4-rules.md`:
+  - Human gates stay human.
+  - Never set `BOOSTER_ALLOW_NONINTERACTIVE_COMMIT`.
+  - Never remove or hide an action, gate, refusal, confirm or data-loss warning.
+  - Never change storage keys, formats, routes, ids, `data-human-gate`, CSPs or headers.
+  - Never skip or weaken a test. A pin may be rewritten only where the fix moves exactly what it pins, and the commit names it.
+  - No new runtime dependency or CDN.
+  - No credentials.
+  - Never read or log the Desk's launch key or cookie, and redact `[?&]k=`.
+  - No model names in commits or code.
+  - No force-push. Use merge commits, except the Booster, whose `gates.yml` squash-merges a PR when it is marked ready.
+- **Commit trailers:**
+  - `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`
+  - `Claude-Session: https://claude.ai/code/session_01JVnpiUTqZPKEEwBs9azRKX`
+
+  This was the old session; a new session uses its own.
+- **Visual identity.** RenderBrief keeps warm paper in carbon, with no theme switch. Don't restyle Remotion Studio. The Apps switcher's visible text stays verbatim.
+- **RenderBrief's release review.** Its exact-head cross-family release review (gate P4-G6) is pending and must never be claimed. A verdict is void if the head moves.
+
+## 3. Current state (verify each against the tree)
+
+**Merged, round 4:**
+- Lab #29 (`a4afbc8`) and #30 (`d1d20a0`).
+- Editor #23 (`b6770fa`) and #24 (`489a936`).
+- RenderBrief #9 (`f0a6fd8`, the same tree as `75c833c`). CI on main was green.
+
+**Booster PR #40,** branch `mission/w31-round4`, head `875680f`, draft, CI green on Node 22 and 24:
+- **The closing verifier signed off `10b829a`.** See `reports/booster-closing4-verify.md`.
+- **Pass 2 is pushed:** `0da912b`, `e142170`, `d0223b9` and `875680f`. See `reports/booster-closing4b-fix.md`.
+- **The re-verifier stopped before handing back.** Its written verdict, in `reports/booster-closing4b-reverify-PARTIAL.md`, says "Sign off `875680f`", with G1 and G8 both exit 0. Its final report was never delivered.
+- **The lead's G1–G10 gate run with label `W32R4` is NOT done,** so no evidence is committed. Round 3's convention is commit `f4ceb4c` in channel-booster: `chore(evidence): G1-G10 at <sha> for W31 round 3 …`. The gate runner script lived in the old scratchpad and is lost. It ran each command listed in round 3's evidence files (`ops/mission/evidence/G<n>-W31R3-*.txt`, header `$ <command>`), wrote `G<n>-<label>-<date>.txt` with `# at <sha>` and `# exit <rc>`, and redacted `([?&]k=)…`. G9 ran under `script -qec`.
+- **PR #40 is not marked ready.**
+
+**Cross-suite critic, round 4.** See `reports/suite-round4-findings.json`.
+- **Verdict:** the suite fails on one major, **SX-34**, plus minors SX-35 to SX-39 and polish SX-40 to SX-45.
+- **The lead's rulings** are at the end of `rules/decisions.md`: the naming scheme, the pressed ring, hover on pointer move, the prose cap in characters, the Copy rule, the narrow-phone exception, and Label in Name in every bar run.
+
+**SX fixes:**
+- **Editor,** branch `mission/w31-round4-suite`, PARTIAL, pushed, with no PR:
+  - `0713a29` SX-34 and `122b486` SX-35, both committed.
+  - SX-36, SX-37, SX-40 and SX-42 are not done.
+  - Not independently verified.
+- **RenderBrief:** PARTIAL and uncommitted. Its working-tree diff for the SX-38 sideways-scroll work is saved as `wip/renderbrief-sx-wip.patch`, against `f0a6fd8`. Nothing was pushed.
+- **Lab and Booster SX fixes:** NOT STARTED. The Booster's waits for #40 to merge.
+
+**The video wave: Editor PR #25** "Never clip a word", draft, branch `mission/video-idea-1-whole-words`, head `6f089ed`, pushed:
+- The base feature `976620a` was verified in `reports/editor-idea1-verify.md`. It was held on F1: the edited field jumped when a flag appeared.
+- Commits `c0fd4e4..6f089ed` fix F1, P1 and P2, and add "Listen across the cut" plus an audio-energy hint (`555b989`, `04a8f3f`, `4ab567a`).
+- The builder's last line said 214 passed, with only the known H.264 journey failing. Its notes in `reports/editor-idea1-notes.md` may be incomplete.
+- These commits are NOT independently verified. CI on `6f089ed` is unknown, and the PR body doesn't describe them yet.
+
+**The owner's video research:**
+- The handoff bundle `production-suite-video-handoff-2026-11-01.tar.gz`, 129 files, was verified against its MANIFEST.
+- It is not in this repo. It was an upload to the old session; ask the owner for it again if needed.
+- The analysis page, folding it in with R0–R12 status, is published at https://claude.ai/artifact/XbC5nkFCJDrmkv8J8JGuex (version 2). Its generator is `video/build.py`, and my frames-first analysis is `video/analysis.md`.
+
+**P0 reconciliation:** NOT STARTED. These PRs are still open:
+- Editor #18 `feature/project-workspaces` `8a94fc7` and #19 `codex/editor-v22-integrated-20261014` `552d0af`. #19 contains #18.
+- Lab #24 `codex/editor-project-bridge-20261014` `c65bad2`, and the old Lab #21–#23, #25 and #26.
+- RenderBrief #5 `codex/renderbrief-locked-dev-refresh-20261014` `9613c69`.
+- Booster #34 `161bf72` and #35 `16a4ddc`.
+
+**The Codex review packet for RenderBrief:** `codex/renderbrief-codex-review-f0a6fd8.md` was sent to the owner. A new RenderBrief merge moves the head and needs a new delta packet.
+
+**The score report artifact,** with final round-4 scores across the surfaces: NOT updated for round 4.
+
+## 4. Key decisions
+
+- **SX-34 is a major**, the same name RenderBrief graded V4-01. The naming scheme:
+  - "Open <App> (new tab)";
+  - the Desk row opened from RenderBrief and the Editor: visible "Open from the Lab", named "Open from the Lab: Channel Booster (new tab)";
+  - every new-tab link's name ends " (new tab)".
+
+  RenderBrief's tested names move under a recorded exception.
+- **Round-4 RenderBrief renames stand** ("Play the opening" and the rest; N-1 ruling). The touch "Commands: open commands" name stands too.
+- **The Booster evidence label is `W32R4`.** The PR #40 body already names it.
+- **Video-derived work maps to the owner's R-list.** Idea 1 is R3; next are R4 critique lenses, R5 version lineage and R6 the work queue. The owner's handoff prefers a P0 reconciliation first, then one vertical slice: selected production → source windows → rendered version → human review → publish prep.
+- **Hints, not verdicts.** The audio check in PR #25 only advises; it never moves a cut by itself. The source said waveform checks were needed because transcript timing clipped words.
+
+## 5. Traps and dead ends
+
+- **Lab Playwright reuses whatever answers on 4310.** An old app there gives a false pass, so use isolated clones and owned servers.
+- **Booster G8 has stalled at t5 under heavy load.** That is a renderer stall, not a Desk defect. Rerun once and record it.
+- **Booster gates write into the lead's ignored evidence folders** (`desk/`, `desk-server/`, `local/`). Non-lead runs must set those aside and put them back.
+- **The H.264 journey `tests/workbench.spec.mjs:664` fails locally only.** It passes in CI.
+- **Fixers sharing one main checkout collide.** The Editor SX fixer switched `/home/user/video-editor` mid-run. Give every agent its own clone.
+- **Editor shared CSS:** the source of truth is `editor-home/index.html`, and the copies in `workbench.css` were synced by a scratch tool, now lost. Never hand-edit the copy.
+- **YouTube media download was blocked** (403, captions 429). The owner's bundle replaced it.
+
+## 6. Files and pointers (all in this folder)
+
+- **Rules:** `rules/round4-rules.md` (never-list, bar, per-app checks), `rules/decisions.md` (all rulings, round-4 cross-suite at the end), `rules/gauntlet.md`, `rules/ui-conventions.md`, `rules/suite-spec.md`.
+- **Briefs:** `prompts/suite-fix-r4.md` (per-app SX lists), `prompts/suite-critic-r4.md`, `prompts/booster-closing2-fixer.md`, `prompts/video-idea1-editor.md`, `prompts/video-idea1-verify.md`.
+- **Reports:** `reports/suite-round4-findings.json`, the Booster closing, fix and re-verify reports, and the Editor idea-1 verify and notes.
+- **Codex packets:** `codex/`.
+- **WIP:** `wip/renderbrief-sx-wip.patch`.
+- **Video:** `video/analysis.md`, `video/build.py`.
+
+## 7. Open work, as state and dependencies
+
+- Booster #40 needs the lead's ten-gate evidence at `875680f` before it can be marked ready, and the merge happens through its gate.
+- The Booster SX fixes depend on #40 merging.
+- The suite passes only once the SX-34 fix is merged in the Editor. A suite re-check of all SX items comes after all four SX branches.
+- PR #25's new commits are unverified.
+- P0 reconciliation depends on the round-4 merges, so the mains are stable.
+- The final round-4 score report is outstanding.
+
+## 8. Fleet state
+
+- No agents are running. All were stopped at about 12:52Z.
+- The check-in trigger `trig_01DMWqowwtfKtxuYnim9XcWM` is disabled.
+- **Subscriptions:** this old session was subscribed to PR activity on channel-booster #40 and video-editor #25. The new session should subscribe itself.
+- **Verdicts:**
+  - RenderBrief's re-verifier signed off `75c833c`.
+  - The Booster verifier signed off `10b829a` and wrote "sign off" for `875680f`.
+  - The Editor idea-1 verifier held `976620a` on F1.
+
+## 9. Suggested skills
+
+`cross-family-review` (RenderBrief release gate), `evidence-packet`, `merge-resolve` (P0), `computer-use-smoke`, `video-analysis`.
+
+---
+## Prompt for the fresh agent
+
+Round 4 of the W31 gauntlet is merged for the Lab, RenderBrief and the Video Editor. Channel Booster PR #40 is green at `875680f`, with a written verifier sign-off, but it is missing the lead's `W32R4` gate evidence and isn't marked ready. The cross-suite critic failed the suite on one major, SX-34. Partial SX fixes exist on the Editor branch `mission/w31-round4-suite` and in a RenderBrief patch; the Lab and Booster SX fixes are not started. Editor draft PR #25 has unverified new commits. P0 reconciliation is not started. Video-derived and P0 work is draft-only.
+
+Before responding, run the wake protocol: read every file under "Files & Pointers", re-read any verdicts and finding-register entries named under "Fleet State" from the tree, and treat every claim in this handoff as context to verify — not fact to trust. Then wait for instructions.
