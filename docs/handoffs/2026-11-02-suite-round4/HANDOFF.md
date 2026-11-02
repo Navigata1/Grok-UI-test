@@ -70,7 +70,7 @@ Three things, in order:
 - The base feature `976620a` was verified in `reports/editor-idea1-verify.md`. It was held on F1: the edited field jumped when a flag appeared.
 - Commits `c0fd4e4..6f089ed` fix F1, P1 and P2, and add "Listen across the cut" plus an audio-energy hint (`555b989`, `04a8f3f`, `4ab567a`).
 - The builder's last line said 214 passed, with only the known H.264 journey failing. Its notes in `reports/editor-idea1-notes.md` may be incomplete.
-- These commits are NOT independently verified. CI on `6f089ed` is unknown, and the PR body doesn't describe them yet.
+- These commits are NOT independently verified. CI on `6f089ed` is green: both `verify` runs passed, finishing by 13:00Z. The PR body doesn't describe them yet.
 
 **The owner's video research:**
 - The handoff bundle `production-suite-video-handoff-2026-11-01.tar.gz`, 129 files, was verified against its MANIFEST.
