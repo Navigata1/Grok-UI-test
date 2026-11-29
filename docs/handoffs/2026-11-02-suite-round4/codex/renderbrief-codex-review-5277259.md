@@ -47,7 +47,7 @@ The owner picks one path, and the verdict says which.
 | The delta (path B) | `git diff f0a6fd8...5277259 --stat`: 31 files changed, 754 insertions(+), 77 deletions(-). By area:<br>• `src/`: 21 files, +210 −53. That is 12 CSS files (+91 −26) and 9 TypeScript files (+119 −27).<br>• `tests/`: 10 files, +544 −24. That is 2 browser specs (+429 −5) and 8 unit test files (+115 −19).<br>• no other file. No file is added or removed. |
 | Commits in the delta | 10: 9 commits and the merge (`git log --oneline f0a6fd8..5277259`) |
 | The full range (path A) | `git diff 88db2d2...5277259 --stat`: 120 files changed, 16689 insertions(+), 1494 deletions(-). It holds 203 commits: 192 commits and 11 merges. |
-| CI | • PR #11's run on `397279d` passed: [run 46228255743](https://github.com/Navigata1/renderbrief/actions/runs/46228255743), `verify`, 05:14 to 05:32Z.<br>• The push run on `main` for `5277259` itself: [run 46241517604](https://github.com/Navigata1/renderbrief/actions/runs/46241517604), started 08:12:44Z, still running when this packet was committed. Check its result before the review. |
+| CI | • PR #11's run on `397279d` passed: [run 46228255743](https://github.com/Navigata1/renderbrief/actions/runs/46228255743), `verify`, 05:14 to 05:32Z.<br>• The push run on `main` for `5277259` itself also passed: [run 46241517604](https://github.com/Navigata1/renderbrief/actions/runs/46241517604), `verify`, 08:12 to 08:32Z, passed. |
 | Dependencies | Unchanged in the delta. `package.json` and `pnpm-lock.yaml` aren't touched. Nor are `.github/`, `ops/`, `playwright.config.ts`, `vite.config.ts` or `index.html`. |
 
 ## 2. Seats, and which code is cross-family for you
