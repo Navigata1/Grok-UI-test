@@ -54,6 +54,36 @@ The session resumed on 2026-11-29 from this handoff. What changed since 2026-11-
   - axe-core in the Booster's tests;
   - whether the shorter Desk hints read well.
 
+### Later still on 2026-11-29: #25 to merge, and the first four video slices
+
+- **The owner said "Merge 25"** (Editor PR #25, head `46e3a45`). It's still unmerged because GitHub Actions gives every job no runner: `runner_id` 0, no steps, and a failure 1–2 s after creation. The same thing happens in every repo, and one re-run failed identically, so the cause is account-level, most likely minutes or billing. A comment on #25 says so. Merge with `expectedHeadSha` once CI runs green, or on the owner's word with the local evidence.
+- **Four slices from the video research and the R0–R12 roadmap** (`video/mapping/synthesis.md`). Each one was built by one agent and judged by an independent verifier from a fresh clone, through up to four fix and verify rounds. A branch is pushed only after its verifier passes it. All are **draft** until the owner says merge.
+
+| App | Problem solved | Branch | PR | Head | State |
+|---|---|---|---|---|---|
+| Editor | Words clipped at a render's joins: no way to listen across a join, frame rounding unchecked, review notes lost on close | `mission/video-slice-review-joins` | #29 | `69670e2` | verifier pass, round 4 |
+| Lab | A stale or broken cut looked ready; Publish looked ready with no cut; the prep named no file; notes past 50 were silently dropped | `mission/video-slice-checked-cut` | #33 | `70551e9` | verifier pass, round 3 |
+| RenderBrief | Labels claim more than is true: Selected always lit, the editor kit reports success while blocked, missed reads look pending | `mission/video-slice-honest-labels` | not yet | | in round 3 |
+| Booster | Rule checks read like approval ("Ship it"), missed reads look pending, "Keep using" drafted from use counts | `mission/video-slice-honest-checks` | not yet | | in round 3; the lead runs G1–G10 before the PR |
+
+  - The Editor and Lab PRs' CI is red from the same Actions outage, and each PR has one comment saying so. Both PR bodies carry the local evidence.
+  - The verifiers' minor notes are in each PR body and in the lane folders, `S/slices/<app>/verify*-out/`, which are ephemeral.
+  - The Lab slice conflicts with the other seat's #31 in `cutState`, `Here` and `lab.edit`.
+- **Owner questions** (from `video/mapping/synthesis.md` §5):
+  1. #25's edge method as the standard, or #26's handle?
+  2. One Story page or two?
+  3. Does a new optional field count as a format change?
+  4. Should R4's lenses stay human-only?
+  5. Should a Lab import keep resetting the stage and notes?
+  6. One shared context format, or one per app?
+  7. Should #31's `ops/mission/state.json` edits be dropped?
+  8. Is long-form video in scope?
+  9. Is a face camera over a screen recording in scope?
+- **Next slices,** after these:
+  - the Editor's keep-length trims, which ignore the transcript (`edit-lib.mjs:111-120`);
+  - S3, the attach-time recording checks, and S5, loudness, after the #26 decision;
+  - the Booster's content-version history.
+
 ## 1. Goal
 
 Three things, in order:
