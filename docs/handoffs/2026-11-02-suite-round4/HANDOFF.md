@@ -63,10 +63,11 @@ The session resumed on 2026-11-29 from this handoff. What changed since 2026-11-
 |---|---|---|---|---|---|
 | Editor | Words clipped at a render's joins: no way to listen across a join, frame rounding unchecked, review notes lost on close | `mission/video-slice-review-joins` | #29 | `69670e2` | verifier pass, round 4 |
 | Lab | A stale or broken cut looked ready; Publish looked ready with no cut; the prep named no file; notes past 50 were silently dropped | `mission/video-slice-checked-cut` | #33 | `70551e9` | verifier pass, round 3 |
-| RenderBrief | Labels claim more than is true: Selected always lit, the editor kit reports success while blocked, missed reads look pending | `mission/video-slice-honest-labels` | not yet | | in round 3 |
-| Booster | Rule checks read like approval ("Ship it"), missed reads look pending, "Keep using" drafted from use counts | `mission/video-slice-honest-checks` | not yet | | in round 3; the lead runs G1–G10 before the PR |
+| RenderBrief | Labels claim more than is true: Selected always lit, the editor kit reports success while blocked, the save chip says Saved after another tab's change, a refused copy reads Copied | `mission/video-slice-honest-labels` | renderbrief #12 | `e9e12bb` | verifier pass, round 3; read cells stopped for the owner (no publish time stored) |
+| Booster | Rule checks read like approval ("Ship it"), missed reads look pending, "Keep using" drafted from use counts | `mission/video-slice-honest-checks` | not yet | `9f742ea` (21 commits) | failed verify 4 on two new honesty findings (the Promise card's rule words, the Publish toast's "due now"); fix round 5 running; the lead runs G1–G10 before the PR |
 
-  - The Editor and Lab PRs' CI is red from the same Actions outage, and each PR has one comment saying so. Both PR bodies carry the local evidence.
+  - The Editor, Lab and RenderBrief PRs' CI is red from the same Actions outage, and each PR has one comment saying so. Each PR body carries the local evidence.
+  - **Wave 2 is running** (`wf_47cccca5-333`): follow-ups on #29 and #33 from their verifiers' minor notes, and a new Editor slice, `mission/video-slice-edit-trims`, which flags Edit's keep-length parts that start or end inside a spoken word.
   - The verifiers' minor notes are in each PR body and in the lane folders, `S/slices/<app>/verify*-out/`, which are ephemeral.
   - The Lab slice conflicts with the other seat's #31 in `cutState`, `Here` and `lab.edit`.
 - **Owner questions** (from `video/mapping/synthesis.md` §5):
