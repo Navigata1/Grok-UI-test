@@ -27,6 +27,33 @@ The session resumed on 2026-11-29 from this handoff. What changed since 2026-11-
 - **Editor PR #25 is signed off at `70f27b2`** by an independent verifier. The Story tab scored 8.81, lowest dimension 8.0. It stays a draft under the owner's no-merge rule for video work. The Tab-commit focus scroll (L6) is a follow-up; it happens on `main` too.
 - **P0 reconciliation** exists in the other seat's `codex/video-experience-20261102` drafts: Editor #26, Lab #31, RenderBrief #10 and Booster #41. Don't duplicate it.
 
+### Later on 2026-11-29: round 4 is done
+
+- **The cross-suite re-check** (`reports/suite-round4-recheck-findings.json`) found SX-35 to SX-45 fixed or holding. It found one new major, SX-46: the Editor home's Cuts and Drafts link names lacked their visible words.
+  - The Editor fixed it in `f956b94`.
+  - A second re-check passed the suite at Lab `3669a66`, RenderBrief `397279d`, Editor `f956b94` and Booster `67fe5c2`.
+- **Merged, under the round-4 authority:**
+  - Lab #32 as `751400d`;
+  - RenderBrief #11 as `5277259`;
+  - Editor #27 as `5201935`;
+  - Booster #42 by its gate as `40a076d`, after the lead's G1–G10 run, label `W32R5`, all exit 0, committed as `9002143`.
+- **The Editor's main CI then failed on `5201935`.** The new Label in Name test ran axe 20 times inside one 30 s test and timed out at 30.1 s. Editor #28 splits it into one test per page and width, with the same checks, and merged as `99a83f6`.
+- **Follow-ups for the next round,** in order:
+  1. SX-48, RenderBrief's rail-foot ring;
+  2. SX-47, phone-rail rings in the Lab and the Desk;
+  3. SX-50, `noreferrer`;
+  4. SX-49, tooltip cards at 200% text, which needs a spec 2.6 ruling;
+  5. SX-51, custom file-picker names.
+
+  The rulings are at the end of `rules/decisions.md`.
+- **RenderBrief's review packet for `5277259`** is `codex/renderbrief-codex-review-5277259.md`. The exact-head release review is still pending and not claimed.
+- **The score report** "W31 visual gauntlet scores" (https://claude.ai/artifact/7uE2aFiLMb39yZHtXMZxWu) is updated for round 4.
+  - Per-surface round-4 averages were kept only for the Booster, plus three Editor re-grades.
+  - The Lab's, RenderBrief's and the Editor's were lost with the old container, so the report shows their sign-off instead.
+- **Owner decisions still open:**
+  - axe-core in the Booster's tests;
+  - whether the shorter Desk hints read well.
+
 ## 1. Goal
 
 Three things, in order:

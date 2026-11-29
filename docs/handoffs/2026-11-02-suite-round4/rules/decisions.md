@@ -120,3 +120,29 @@ These settle the open choices in `suite/round0/suite-spec.md` §3 and the app pl
   - the same family names, so nothing else changes;
   - Latin subsets, with only the weights in use.
 - **Shorter example hints where they can't fit (owner).** At 390 and 200% text, some example placeholders are wider than their column, for example `#idea-text`. Those hints use shorter example words. Labels, ids and stored values don't change.
+
+## Round-4 re-check rulings (lead, 2026-11-29, from `S/w32/suite/round4-recheck/findings.json`)
+
+- **SX-46 is a major and holds the merge.** The Editor home's Cuts and Drafts pages name their new-tab links without the words they show. Fix it in the Editor before any of the four SX PRs merges.
+- **Names, under the SX-34 scheme:**
+  - "Open in Studio: <cut> (new tab)";
+  - "Open review: <draft> (new tab)";
+  - for a recent draft whose link shows the draft's title, "<draft>: open its review (new tab)".
+- **The SX-34 tested-name exception extends to the Editor's "Open in Studio" names** pinned at `tests/editor-home.spec.mjs:471`, and to any pin on the Drafts names. Each rewritten pin is named in its commit.
+- **The Editor's `@axe-core/playwright` 4.13.0 devDependency stands.** It is dev-only, exactly pinned, and RenderBrief already carries it. Adding axe to the Booster is a separate question held for the owner, because the session's permission check refused the install there.
+- **The Desk's fonts are accepted as built:**
+  - IBM Plex Sans stays one variable file, smaller than four static files.
+  - The faces are inlined at build time, as since `9563809`, not pasted into `template.html`.
+- **The Lab's Edit-stage link now shows "Open the Video Editor".** This is accepted: it follows "Open <App>".
+- **Follow-ups that don't hold these PRs,** for the next round, in this order:
+  1. SX-48: RenderBrief's rail-foot ring at 1024/200%.
+  2. SX-47: phone-rail rings in the Lab and the Desk, present at the bases.
+  3. SX-50: `noreferrer` on every new-tab link.
+  4. SX-49: tooltip cards at 200% text. Spec 2.6 will let a card grow to the room on its side rather than scroll, since a scrolling card has nothing to focus. The ruling is drafted with the fix.
+- **Second re-check, `S/w32/suite/round4-recheck/findings.json` `recheck2`:** the suite passes at Lab `3669a66`, RenderBrief `397279d`, Editor `f956b94` and Booster `67fe5c2`. SX-46 and SX-34 are closed in all four.
+- **SX-51 is polish and joins the follow-ups, after SX-49.** The custom file pickers show button words their names leave out. They are the Editor's `#edit-file`, `#edit-style-file` and `#transcript-file`, and the Desk's Publish "File A" and "File B". Each is named by its field label, which meets WCAG 2.5.3. The fix will need a ruling on the tested names `editor-home.spec.mjs:1323` and `workbench.spec.mjs:185`.
+- **Merged 2026-11-29 under the round-4 authority:**
+  - Lab #32 as `751400d`;
+  - RenderBrief #11 as `5277259`;
+  - Editor #27 as `5201935`;
+  - Booster #42 by its gate after the `W32R5` evidence, `9002143`.
