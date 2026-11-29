@@ -3,6 +3,30 @@
 Generated: 2026-11-02T13:00Z
 Focus: the four-app suite (Production Lab, RenderBrief, Video Editor, Channel Booster Desk). Round 4 of the W31 visual gauntlet is near sign-off. The video-derived feature wave and the P0 reconciliation follow it.
 
+## 0. Update, 2026-11-29 (read this first; it supersedes section 3 where they differ)
+
+The session resumed on 2026-11-29 from this handoff. What changed since 2026-11-02:
+
+- **Booster #40 is merged** as `4e45fab`, so round 4 is on all four mains.
+  - The lead's gate evidence is commit `17ba62f`: G1–G10, label `W32R4`, at `4339499`, all exit 0. G1 is 3437 passed and 12 skipped, G8 is 210/210 and G9 is 24/24.
+  - G8 first failed 207/210 on Chromium 158. The cause was the gate's room measurement: in Chromium 158 a text input's `clientWidth` excludes its padding, so the gate took the padding off twice. With the owner's approval, commit `4339499` measures room as `offsetWidth − borders − padding` on six lines of `channel-booster/scripts/desk-runtime.mjs`.
+- **The gate runner is rebuilt** as `tools/run-booster-gates.sh`. Run it as `env -u BOOSTER_ALLOW_NONINTERACTIVE_COMMIT nice -n 10 bash tools/run-booster-gates.sh <label> [n…]`. It writes into `ops/mission/evidence/` and redacts launch keys.
+- **The Editor shared-CSS sync tool is rebuilt** as `tools/editor-shared-css-sync.py`. It is a no-op on current branches.
+- **The owner ruled on three things,** recorded at the end of `rules/decisions.md`:
+  - the G8 measurement fix;
+  - bundle the Desk's fonts (IBM Plex Sans, IBM Plex Mono and Syne) locally under the OFL, with no CDN;
+  - shorten long example hints in placeholders that can't fit at 390 px and 200% text, without changing labels, ids or values.
+- **The cross-suite SX fixes,** all draft PRs:
+  - Editor #27 at `93ba2ca`, Lab #32 at `3669a66` and RenderBrief #11 at `397279d`. All three are CI-green; the cross-suite re-check below is their independent check.
+    - RenderBrief's truncated "Sample concept art" truth label was overruled as a must-fix, because the cut hid a disclosure. It is fixed in `397279d`.
+  - The Booster SX fixer was running on `mission/w31-round4-suite` from `4e45fab` when this update was written. Its list is SX-37, SX-41, SX-44, SX-45, SX-42, SX-34 ("Field guide"), the bundled fonts and the shorter hints.
+- **Next:**
+  1. A cross-suite re-check judges all four SX branches together, using `prompts/suite-critic-r4.md` as a base.
+  2. If it passes, merge all four under the round-4 authority. The Booster merges through its gate after the lead's G1–G10 evidence at its head, under a new label such as `W32R5`.
+  3. Then write a new Codex delta packet for RenderBrief and update the score report.
+- **Editor PR #25 is signed off at `70f27b2`** by an independent verifier. The Story tab scored 8.81, lowest dimension 8.0. It stays a draft under the owner's no-merge rule for video work. The Tab-commit focus scroll (L6) is a follow-up; it happens on `main` too.
+- **P0 reconciliation** exists in the other seat's `codex/video-experience-20261102` drafts: Editor #26, Lab #31, RenderBrief #10 and Booster #41. Don't duplicate it.
+
 ## 1. Goal
 
 Three things, in order:

@@ -111,3 +111,12 @@ These settle the open choices in `suite/round0/suite-spec.md` §3 and the app pl
 - **SX-42: RenderBrief's Copy rule is adopted suite-wide.** Each Copy says its result in the page's one polite status region. It is said again on a repeat, and never over a showing refusal, warning or data-loss line.
 - **SX-43: the narrow-phone exception is extended.** Under 360 px, RenderBrief and the Desk may also take three header rows, as the Lab does (141 to 144 px).
 - **Label in Name across the suite.** Every app's bar run adds axe's `label-content-name-mismatch` rule, as RenderBrief already does. Where DOM text lacks a space between a label and a count, add the space without changing the visible words.
+
+## Owner rulings, 2026-11-29
+
+- **Booster G8's hint measurement is approved (owner).** In Chromium 158, a text input's `clientWidth` no longer includes its padding. The Desk gate's hint and room checks (s15-cut, t19-type, u9-hints, and the field-break helper) now measure room as `offsetWidth − borders − padding`. That is the same figure as before on Chromium 153. Commit `4339499` on PR #40.
+- **Bundle the Desk's faces (owner).** IBM Plex Sans, IBM Plex Mono and Syne are inlined into the single-file Desk as local font data, as RenderBrief bundles Gelasio. The rules:
+  - no CDN or network request, with the licences kept (SIL OFL 1.1);
+  - the same family names, so nothing else changes;
+  - Latin subsets, with only the weights in use.
+- **Shorter example hints where they can't fit (owner).** At 390 and 200% text, some example placeholders are wider than their column, for example `#idea-text`. Those hints use shorter example words. Labels, ids and stored values don't change.

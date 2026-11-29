@@ -99,6 +99,16 @@ If an item is wrong, already fixed or can't be reproduced, say so with the measu
 4. **SX-45:** after a rail press, focus the stage's `h2` with `preventScroll`. This must keep V4-08's "opens at the top" and `10b829a`'s "the rail stays under the pointer".
 5. **SX-42:** say each Copy in `#toast-live`, without a toast.
 6. **SX-34:** name "Field guide" with " (new tab)". Add `label-content-name-mismatch` to the Desk's axe runs.
+7. **Bundle the Desk's faces (owner ruling, 2026-11-29).** Inline IBM Plex Sans, IBM Plex Mono and Syne as `@font-face` with data URIs in `template.html`.
+   - Use woff2, Latin subsets, and only the weights the Desk uses.
+   - Take the font files from a trusted package or official release. Note the source and SHA-256 of each, and keep the SIL OFL 1.1 licence text alongside, for example in a `NOTICE` or `dashboard/fonts/LICENSE` entry.
+   - Keep the family names, so no other rule changes.
+   - Add a test that the Desk makes no font request and that `document.fonts` loads each face from data.
+   - Measure the Desk's size before and after, and keep the added size reasonable.
+8. **Shorter example hints (owner ruling).** At 390 and 200% text, use shorter example words in any hint still wider than its box, `#idea-text` among them.
+   - The list is in `S/booster-p3/fix.md`, "long hints at 200% text".
+   - Change only placeholder example text; keep labels, ids and values.
+   - Add a check that every hint fits at 390 and 200% text.
 
 ## Before you finish
 
