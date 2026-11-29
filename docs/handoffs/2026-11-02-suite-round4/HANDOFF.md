@@ -62,12 +62,15 @@ The session resumed on 2026-11-29 from this handoff. What changed since 2026-11-
 | App | Problem solved | Branch | PR | Head | State |
 |---|---|---|---|---|---|
 | Editor | Words clipped at a render's joins: no way to listen across a join, frame rounding unchecked, review notes lost on close | `mission/video-slice-review-joins` | #29 | `69670e2` | verifier pass, round 4 |
-| Lab | A stale or broken cut looked ready; Publish looked ready with no cut; the prep named no file; notes past 50 were silently dropped | `mission/video-slice-checked-cut` | #33 | `70551e9` | verifier pass, round 3 |
+| Lab | A stale or broken cut looked ready; Publish looked ready with no cut; the prep named no file; notes past 50 were silently dropped | `mission/video-slice-checked-cut` | #33 | `e89cfce` | verifier pass, round 3; wave 2's six follow-ups passed verify 4 and are pushed |
 | RenderBrief | Labels claim more than is true: Selected always lit, the editor kit reports success while blocked, the save chip says Saved after another tab's change, a refused copy reads Copied | `mission/video-slice-honest-labels` | renderbrief #12 | `e9e12bb` | verifier pass, round 3; read cells stopped for the owner (no publish time stored) |
 | Booster | Rule checks read like approval ("Ship it"), missed reads look pending, "Keep using" drafted from use counts | `mission/video-slice-honest-checks` | not yet | `9f742ea` (21 commits) | failed verify 4 on two new honesty findings (the Promise card's rule words, the Publish toast's "due now"); fix round 5 running; the lead runs G1–G10 before the PR |
 
   - The Editor, Lab and RenderBrief PRs' CI is red from the same Actions outage, and each PR has one comment saying so. Each PR body carries the local evidence.
   - **Wave 2 is running** (`wf_47cccca5-333`): follow-ups on #29 and #33 from their verifiers' minor notes, and a new Editor slice, `mission/video-slice-edit-trims`, which flags Edit's keep-length parts that start or end inside a spoken word.
+    - The Lab's follow-ups passed at `e89cfce` and are on #33: a film the editor's list no longer names reads "Not in the editor's list", an empty load changes nothing, the prep's match time has its year, Home's own-work rows show a failed check as a warning, the prep no longer prints the hash twice, and Publish's How card is true in each state.
+    - The Editor's #29 follow-ups failed verify 5 on V5-MF1, a real press on the player's own bar mid-stretch, and are in a fix round. Edit trims failed verify 1 and 2 on how a transcript stays with its video, and is in fix round 2.
+  - **CI check-ins:** check-ins 1 to 3 on #25 found no runner and no owner reply. A combined check-in every 2 hours now watches #25 and the slice PRs, re-running each once when Actions works again.
   - The verifiers' minor notes are in each PR body and in the lane folders, `S/slices/<app>/verify*-out/`, which are ephemeral.
   - The Lab slice conflicts with the other seat's #31 in `cutState`, `Here` and `lab.edit`.
 - **Owner questions** (from `video/mapping/synthesis.md` §5):
