@@ -1,0 +1,584 @@
+<title>Video Suite State of the Union</title><meta name="signal-kind" content="sotu"><meta name="claude:viewport-fit-sides" content="cover">
+<script>(function(){var DEFAULT_MODE="dark",m=DEFAULT_MODE;try{var v=localStorage.getItem("signal-mode:"+location.pathname);if(v==="dark"||v==="light")m=v;}catch(e){}document.documentElement.setAttribute("data-mode",m);})();</script>
+<style>
+/* Signal enhanced shell · flagship-report · theme "Edit Bay Signal"
+   THEME SLOTS: every value under [data-mode] below is a NEUTRAL PLACEHOLDER. Derive the real palette,
+   texture, display face and default mode from the subject with references/theme-forge.md, record the
+   provenance in #theme-spec, and set DEFAULT_MODE in the head boot script to match. Never ship these values.
+   layout: full-bleed data-derived hero, then one clean reading column of numbered chapters */
+:root{
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:"SF Pro Display","Helvetica Neue","Arial Black",Arial,system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+/* default mode (dark) also lives on bare :root so the page is themed with JavaScript off */
+:root,:root[data-mode="dark"]{
+  color-scheme:dark;
+  --bg:#090d15; --panel:#111827; --panel-2:#1a2436;
+  --border:rgba(232,238,248,.1); --border-soft:rgba(232,238,248,.06); --grid:rgba(232,238,248,.035); --tick:rgba(232,238,248,.22);
+  --text:#eef2f8; --muted:#b9c3d4; --dim:#a7b2c6;
+  --a1:#ffb454; --a2:#7fd1ff;
+  --good:#7fe0a8; --warn:#f6ca69; --bad:#ff9296; --info:#8ccdf0;
+  --neutral:#6b7385; --cell-off:#273042; --dot-off:#364056;
+  --hue-1:#3987e5; --hue-2:#d95926; --hue-3:#199e70; --hue-4:#c98500; --hue-5:#d55181; --hue-6:#008300; --hue-7:#9085e9;
+  --tip-bg:#1a2436; --shadow:rgba(0,0,0,.5);
+}
+:root[data-mode="light"]{
+  color-scheme:light;
+  --bg:#f2f4f8; --panel:#ffffff; --panel-2:#e2e7f0;
+  --border:rgba(19,28,44,.13); --border-soft:rgba(19,28,44,.08); --grid:rgba(19,28,44,.045); --tick:rgba(19,28,44,.28);
+  --text:#131c2c; --muted:#35425a; --dim:#44526b;
+  --a1:#8a4a00; --a2:#1c5b82;
+  --good:#1d6b40; --warn:#785000; --bad:#a32636; --info:#195f7d;
+  --neutral:#838a98; --cell-off:#d7dce6; --dot-off:#c8cedb;
+  --hue-1:#2a78d6; --hue-2:#eb6834; --hue-3:#1baf7a; --hue-4:#eda100; --hue-5:#e87ba4; --hue-6:#008300; --hue-7:#4a3aa7;
+  --tip-bg:#ffffff; --shadow:rgba(30,35,50,.14);
+}
+/* terminals stay dark in both modes, with their own fixed ink */
+.terminal{--term-bg:#0c0d11;--term-text:#d6d9e0;--term-accent:#7fb0ff;--term-good:#3ccf95;--term-dim:#7d828f}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .35s,color .35s}
+/* TEXTURE SLOT: replace with a texture from the subject's world (paper grain, blueprint grid, scanlines, contour lines, film grain...). */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:100% 64px,24px 64px}
+::selection{background:color-mix(in srgb,var(--a1) 30%,transparent)}
+a{color:var(--a1);text-decoration:none}
+a:hover{color:var(--a2)}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--a1);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:28px;position:relative;z-index:1}
+code,.mono{font-family:var(--mono);font-size:.86em}
+code{color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent);border:1px solid var(--border-soft);border-radius:5px;padding:1px 6px}
+.skip-link{position:fixed;z-index:70;left:16px;top:16px;transform:translateY(-160%);background:var(--panel);color:var(--text);border:1px solid var(--a1);border-radius:8px;padding:10px 14px;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.skip-link:focus{transform:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- progress + nav ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;transform:scaleX(0);transform-origin:left;z-index:60;background:linear-gradient(90deg,var(--a1),var(--a2))}
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border-soft)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:12px 28px;display:flex;align-items:center;gap:20px}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.22em;color:var(--text);font-weight:700;white-space:nowrap}
+.brand b{color:var(--a1)}
+.brand span{color:var(--dim);letter-spacing:.1em;font-weight:500}
+.nav-links{display:flex;flex-wrap:wrap;gap:2px;min-width:0;flex:1}
+.nav-links a{font-family:var(--mono);font-size:11px;color:var(--muted);padding:5px 8px;border-radius:6px;letter-spacing:.04em;white-space:nowrap;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--a1);background:color-mix(in srgb,var(--a1) 9%,transparent)}
+.nav-links a.active{color:var(--a1);background:color-mix(in srgb,var(--a1) 13%,transparent)}
+.mode-toggle{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--text);background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.mode-toggle:hover{border-color:var(--a1);color:var(--a1)}
+.mode-toggle i{width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,var(--text) 50%,transparent 50%);border:1px solid var(--text);display:inline-block}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;z-index:1}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero-fade{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 46% 40% at 50% 50%,color-mix(in srgb,var(--bg) 88%,transparent),color-mix(in srgb,var(--bg) 35%,transparent) 62%,color-mix(in srgb,var(--bg) 10%,transparent) 78%,color-mix(in srgb,var(--bg) 20%,transparent) 100%)}
+.hero-content{position:relative;z-index:2;padding:96px 24px 120px;max-width:980px}
+.hero-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.32em;color:var(--a1);text-transform:uppercase;margin-bottom:22px}
+.hero h1{font-family:var(--display);font-size:clamp(40px,7.4vw,94px);font-weight:900;letter-spacing:-.025em;line-height:1.0;text-wrap:balance;color:var(--text)}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{margin:24px auto 0;font-size:clamp(15px,2.1vw,20px);color:var(--muted);max-width:760px;text-wrap:balance}
+.hero-sub b{color:var(--text);font-weight:600}
+.hero-meta{margin-top:34px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hero-chip{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:7px 15px;background:color-mix(in srgb,var(--panel) 82%,transparent);letter-spacing:.06em}
+.hero-chip em{font-style:normal;color:var(--a1)}
+.hero-legend{position:absolute;left:28px;bottom:30px;z-index:2;font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.08em;text-align:left;line-height:1.9;max-width:320px}
+.hero-legend b{color:var(--muted);font-weight:600}
+.hero-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle;font-style:normal}
+.scroll-cue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--dim);font-family:var(--mono);font-size:10.5px;letter-spacing:.3em}
+.scroll-cue .line{width:1px;height:44px;background:linear-gradient(180deg,var(--a1),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}45%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.motion-toggle{position:absolute;right:28px;bottom:30px;z-index:3;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--muted);background:color-mix(in srgb,var(--panel) 85%,transparent);border:1px solid var(--border);border-radius:999px;padding:7px 14px;cursor:pointer}
+.motion-toggle:hover{color:var(--a1);border-color:var(--a1)}
+
+/* ---------- chapters ---------- */
+main{position:relative;z-index:1}
+section{padding-block:96px 72px;border-top:1px solid var(--border-soft);position:relative}
+.sec-num{font-family:var(--mono);font-size:13px;letter-spacing:.3em;color:var(--a1);margin-bottom:14px}
+.sec-num::before{content:"";display:inline-block;width:34px;height:1px;background:var(--a1);vertical-align:middle;margin-right:12px;opacity:.7}
+h2{font-family:var(--display);font-size:clamp(30px,4.4vw,50px);font-weight:900;letter-spacing:-.02em;line-height:1.06;margin-bottom:14px;text-wrap:balance}
+h2 .accent{color:var(--a1)}
+.sec-lede{color:var(--muted);font-size:17px;max-width:820px;margin-bottom:44px}
+.sec-lede b{color:var(--text)}
+h3{font-size:20px;font-weight:700;margin:48px 0 18px;letter-spacing:-.005em;text-wrap:balance}
+h3 .tag{font-family:var(--mono);font-size:11px;color:var(--a1);letter-spacing:.15em;vertical-align:middle;margin-right:10px;font-weight:600}
+.note{font-family:var(--mono);font-size:12px;color:var(--dim);margin-top:14px;line-height:1.7}
+.reading{font-size:13px;color:var(--muted);margin-top:12px;border-top:1px dashed var(--border);padding-top:10px}
+.reading b{color:var(--text)}
+
+.reveal{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+body.armed .reveal:not(.in){opacity:0;transform:translateY(26px)}
+
+.card,.stat,.verdict-banner,.strike,.task,.rung,.layer{background:var(--panel)}
+.card{border:1px solid var(--border);border-radius:14px;padding:24px 26px;min-width:0;transition:transform .35s var(--ease),border-color .35s}
+.card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--a1) 35%,transparent)}
+.card p{font-size:14.5px;color:var(--muted)}
+.card p b{color:var(--text)}
+.card h3{margin-top:0}
+.grid{display:grid;gap:18px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+
+/* ---------- stats ---------- */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));gap:14px;margin:48px 0 8px}
+.stat{border:1px solid var(--border);border-radius:12px;padding:22px 18px;text-align:center;position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;top:0;left:20%;right:20%;height:2px;background:var(--c,var(--a1))}
+.stat .val{font-family:var(--mono);font-size:clamp(24px,3vw,32px);font-weight:700;color:var(--text);letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat .lbl{font-size:12.5px;color:var(--muted);margin-top:9px;line-height:1.45}
+.verdict-banner{margin-top:40px;border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-left:3px solid var(--a1);border-radius:14px;padding:28px 32px}
+.verdict-banner p{font-size:17px;color:var(--text)}
+.verdict-banner p b{color:var(--a1)}
+
+/* ---------- tables + pills ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:var(--panel)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:left;padding:14px 18px;border-bottom:1px solid var(--border);background:var(--panel-2);white-space:nowrap}
+td{padding:14px 18px;border-bottom:1px solid var(--border-soft);vertical-align:top;color:var(--muted)}
+td:first-child{color:var(--text)}
+tr:last-child td{border-bottom:none}
+tbody tr{transition:background .2s}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--text) 2%,transparent)}
+tbody tr:hover{background:color-mix(in srgb,var(--a1) 6%,transparent)}
+td .mono{color:var(--text)}
+tr.verdict-row td{background:color-mix(in srgb,var(--a1) 9%,transparent);color:var(--text);border-top:1px solid color-mix(in srgb,var(--a1) 35%,transparent)}
+.pill{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:4px 11px;border-radius:999px;white-space:nowrap;border:1px solid}
+.pill.ok{color:var(--good);background:color-mix(in srgb,var(--good) 11%,transparent);border-color:color-mix(in srgb,var(--good) 38%,transparent)}
+.pill.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 11%,transparent);border-color:color-mix(in srgb,var(--warn) 38%,transparent)}
+.pill.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,transparent);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+.pill.info{color:var(--info);background:color-mix(in srgb,var(--info) 9%,transparent);border-color:color-mix(in srgb,var(--info) 32%,transparent)}
+.pill.gray{color:var(--muted);background:color-mix(in srgb,var(--text) 5%,transparent);border-color:var(--border)}
+
+/* ---------- capability matrix ---------- */
+.mx td,.mx th{text-align:center;padding:12px 10px}
+.mx td:first-child,.mx th:first-child{text-align:left;padding-left:18px;white-space:nowrap}
+.mx td:first-child i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:9px;background:var(--c);vertical-align:0}
+.mk{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:64px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:4px 8px;border-radius:7px}
+.mk.y{color:var(--good);background:color-mix(in srgb,var(--good) 13%,transparent)}
+.mk.p{color:var(--warn);background:color-mix(in srgb,var(--warn) 13%,transparent)}
+.mk.n{color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,transparent)}
+tr.dimrow td{opacity:.8}
+
+/* ---------- bar charts (opaque evidence plates) ---------- */
+.chart{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px 24px 18px;min-width:0}
+.chart-title{font-weight:700;font-size:15px}
+.chart-sub{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em;margin:2px 0 16px}
+.bars{display:grid;grid-template-columns:minmax(92px,auto) 1fr;column-gap:14px;row-gap:9px;align-items:center}
+.bar-lbl{font-family:var(--mono);font-size:12px;color:var(--text);white-space:nowrap}
+.bar-lbl.muted{color:var(--dim)}
+.bar-track{position:relative;height:22px;background-image:linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:calc(100% / var(--ticks,5)) 100%;background-position:-1px 0;border-left:1px solid var(--tick)}
+.bar{position:absolute;left:0;top:5px;height:12px;width:var(--v);border-radius:0 4px 4px 0;background:var(--c,var(--a1));transform-origin:left;transition:transform 1.2s var(--ease);outline:none}
+.bar.neutral{background:var(--neutral)}
+.bar.range{opacity:.4}
+.bar:hover,.bar:focus-visible{filter:brightness(1.12);box-shadow:0 0 0 2px var(--panel),0 0 0 3px var(--c,var(--a1))}
+body.armed .chart:not(.in) .bar{transform:scaleX(0)}
+.bar-val{position:absolute;top:1px;left:calc(var(--v) + 8px);font-family:var(--mono);font-size:11.5px;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+.axis{display:grid;grid-template-columns:minmax(92px,auto) 1fr;column-gap:14px;margin-top:6px}
+.axis-ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--dim);font-variant-numeric:tabular-nums}
+.budget{position:absolute;top:0;bottom:0;width:2px;left:var(--b);background:var(--info)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+
+/* ---------- waffle ---------- */
+.waffle{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;max-width:520px}
+.cell{aspect-ratio:1;border-radius:4px;max-width:100%}
+.cell.w{background:var(--good)}
+.cell.o{background:var(--bad)}
+.cell.t{background:var(--info);opacity:.6}
+.cell.r{background:var(--cell-off)}
+.cell.m{border:1px dashed var(--neutral)}
+
+/* ---------- strikes ---------- */
+.strikes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:14px;margin-top:8px}
+.strike{border:1px solid var(--border);border-left:3px solid var(--bad);border-radius:10px;padding:18px 20px;min-width:0;transition:transform .3s}
+.strike.med{border-left-color:var(--warn)}
+.strike:hover{transform:translateX(5px)}
+.strike .sn{font-family:var(--mono);font-size:12px;color:var(--bad);font-weight:700;letter-spacing:.14em}
+.strike.med .sn{color:var(--warn)}
+.strike h4{font-size:15px;margin:6px 0 6px}
+.strike p{font-size:13px;color:var(--muted);line-height:1.55}
+.strike .fix{margin-top:10px;font-size:12.5px;color:var(--text);border-top:1px dashed var(--border);padding-top:10px}
+.strike .fix b{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--good);margin-right:6px}
+
+/* ---------- decision dots ---------- */
+.dots{font-family:var(--mono);letter-spacing:2px;color:var(--a1);white-space:nowrap}
+.dots .off{color:var(--dot-off)}
+.why{display:block;font-size:12px;color:var(--dim);margin-top:4px;line-height:1.45}
+
+/* ---------- architecture stack ---------- */
+.stack{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.layer{display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center;border:1px solid var(--border);border-radius:14px;padding:18px 22px;position:relative;min-width:0}
+.layer.hot{border-color:color-mix(in srgb,var(--a1) 50%,transparent)}
+.layer .ln{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--a1);text-transform:uppercase}
+.layer .lt{font-weight:700;font-size:15px;margin-top:2px;color:var(--text)}
+.layer .chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.lc{font-family:var(--mono);font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:7px;padding:4px 9px;background:var(--panel-2)}
+.lc.app{color:var(--text);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:inset 3px 0 var(--c)}
+.own{font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:4px 10px;border-radius:999px;white-space:nowrap;border:1px solid}
+.own.open{color:var(--good);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+.own.paid{color:var(--a1);border-color:color-mix(in srgb,var(--a1) 45%,transparent)}
+.own.up{color:var(--muted);border-color:var(--border)}
+.link{height:34px;position:relative;margin-left:96px;width:2px;background:color-mix(in srgb,var(--a1) 25%,transparent)}
+.link::after{content:"";position:absolute;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--a1);animation:rise 2.4s linear infinite}
+@keyframes rise{0%{top:100%;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:0;opacity:0}}
+
+/* ---------- terminal ---------- */
+.terminal{background:var(--term-bg);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:36px 0 0}
+.term-bar{display:flex;align-items:center;gap:8px;padding:12px 18px;background:#14161c;border-bottom:1px solid rgba(255,255,255,.07)}
+.term-bar .dot{width:11px;height:11px;border-radius:50%;background:#3a3d4a}
+.term-bar .ttl{font-family:var(--mono);font-size:11px;color:var(--term-dim);margin-left:10px;letter-spacing:.1em}
+.terminal pre{padding:22px 24px;overflow-x:auto;font-family:var(--mono);font-size:12.6px;line-height:1.75;color:var(--term-text)}
+.terminal pre .am{color:var(--term-accent)}
+.terminal pre .gd{color:var(--term-good)}
+.terminal pre .dm{color:var(--term-dim)}
+
+/* ---------- tiers + callouts ---------- */
+.tier .t-num{font-family:var(--mono);font-size:11px;color:var(--a2);letter-spacing:.2em;display:block;margin-bottom:8px}
+.tier h4{font-size:16px}
+.tier p{font-size:13.5px;color:var(--muted);margin-top:8px}
+.tier .price{margin-top:14px;font-family:var(--mono);font-size:14px;color:var(--good);font-weight:700}
+.callout{border-left:3px solid var(--a1);background:color-mix(in srgb,var(--a1) 6%,transparent);border-radius:0 10px 10px 0;padding:16px 22px;margin-top:18px;font-size:14px;color:var(--muted)}
+.callout b{color:var(--text)}
+.callout.red{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 6%,transparent)}
+
+/* ---------- pipeline ---------- */
+.pipe{position:relative;display:flex;align-items:stretch;margin:40px 0 12px;overflow-x:auto;padding-bottom:8px}
+.pipe-stage{flex:1;min-width:178px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 16px;position:relative;z-index:2;margin-right:38px}
+.pipe-stage:last-child{margin-right:0}
+.pipe-stage .num{font-family:var(--mono);font-size:11px;color:var(--a2);letter-spacing:.2em;margin-bottom:8px}
+.pipe-stage h4{font-size:14.5px;margin-bottom:6px}
+.pipe-stage p{font-size:12.5px;color:var(--muted);line-height:1.55}
+.pipe-arrow{position:absolute;right:-29px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:17px}
+.pipe-track{position:absolute;top:50%;left:1%;right:1%;height:2px;background:color-mix(in srgb,var(--a1) 22%,transparent);z-index:1}
+.pipe-dot{position:absolute;top:50%;left:0;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--a1);z-index:3;animation:flow 7s linear infinite}
+@keyframes flow{0%{left:0%;opacity:0}6%{opacity:1}94%{opacity:1}100%{left:calc(100% - 10px);opacity:0}}
+.pipe-loop{font-family:var(--mono);font-size:11.5px;color:var(--dim);text-align:right;margin-top:6px}
+
+/* ---------- ladder ---------- */
+.ladder{margin-top:36px;display:flex;flex-direction:column;gap:16px}
+.rung{border:1px solid var(--border);border-radius:14px;padding:22px 26px;position:relative;transition:transform .35s}
+.rung:hover{transform:translateX(6px)}
+.rung .rn{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--a1);text-transform:uppercase;margin-bottom:6px}
+.rung h4{font-size:18px;margin-bottom:6px}
+.rung h4 .when{font-family:var(--mono);font-size:11.5px;color:var(--dim);font-weight:400;letter-spacing:.08em;margin-left:10px}
+.rung p{font-size:14px;color:var(--muted);max-width:840px}
+.rung p b{color:var(--text)}
+.rung .cost{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:12px;color:var(--good);border:1px solid color-mix(in srgb,var(--good) 35%,transparent);border-radius:7px;padding:4px 12px}
+.rung.r1{border-color:color-mix(in srgb,var(--a1) 55%,transparent);margin-left:clamp(0px,4vw,56px)}
+.rung.r2{margin-left:clamp(0px,8vw,112px)}
+.rung.r3{margin-left:clamp(0px,12vw,168px)}
+.rung.r4{margin-left:clamp(0px,16vw,224px)}
+.rung .star{position:absolute;top:-13px;right:22px;background:var(--a1);color:var(--bg);font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;padding:5px 14px;border-radius:999px}
+.rung.rx{border-color:color-mix(in srgb,var(--bad) 50%,transparent);margin-left:clamp(0px,20vw,280px)}
+.rung.rx .rn{color:var(--bad)}
+.rung.rx .cost{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
+
+/* ---------- roadmap ---------- */
+.v-timeline{position:relative;margin:36px 0 0;padding-left:44px}
+.v-timeline::before{content:"";position:absolute;left:14px;top:8px;bottom:8px;width:2px;background:var(--border)}
+.v-fill{position:absolute;left:14px;top:8px;width:2px;height:calc(100% - 16px);transform:scaleY(0);transform-origin:top;background:linear-gradient(180deg,var(--a1),var(--a2));transition:transform 2.6s var(--ease)}
+.v-timeline.in .v-fill{transform:scaleY(1)}
+.phase{position:relative;padding:0 0 36px}
+.phase:last-child{padding-bottom:0}
+.phase::before{content:"";position:absolute;left:-36px;top:6px;width:13px;height:13px;border-radius:50%;border:2px solid var(--a1);background:var(--bg);transition:background .4s .3s}
+.v-timeline.in .phase::before{background:var(--a1)}
+.phase .ph{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--a1);text-transform:uppercase}
+.phase h4{font-size:19px;margin:5px 0 7px}
+.phase p{font-size:14px;color:var(--muted);max-width:820px}
+.exit-chip{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--good);background:color-mix(in srgb,var(--good) 8%,transparent);border:1px solid color-mix(in srgb,var(--good) 32%,transparent);border-radius:7px;padding:4px 11px;margin:10px 8px 0 0}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:22px}
+.task{border:1px solid var(--border);border-radius:12px;padding:16px 18px;min-width:0}
+.task h5{font-size:14.5px;margin:8px 0 4px}
+.task p{font-size:13px;color:var(--muted)}
+
+/* ---------- open core ---------- */
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:18px}
+.split ul{list-style:none;margin-top:12px}
+.split li{padding:6px 0 6px 24px;position:relative;font-size:14px;color:var(--muted);border-bottom:1px solid var(--border-soft)}
+.split li:last-child{border-bottom:none}
+.split li::before{position:absolute;left:0;font-family:var(--mono);font-weight:700}
+.split .open li::before{content:"↗";color:var(--good)}
+.split .paid li::before{content:"$";color:var(--a1)}
+.split li b{color:var(--text)}
+
+footer{border-top:1px solid var(--border-soft);padding-block:60px 50px;text-align:center;position:relative;z-index:1}
+footer .f-line{font-family:var(--mono);font-size:12px;color:var(--dim);letter-spacing:.06em;line-height:2}
+footer .f-line em{font-style:normal;color:var(--a1)}
+footer .f-mark{font-family:var(--display);font-size:26px;font-weight:900;letter-spacing:.3em;margin-bottom:16px;color:var(--text)}
+.sources{columns:2 320px;column-gap:28px;margin-top:18px}
+.sources li{break-inside:avoid;font-size:13px;color:var(--muted);margin:0 0 8px 18px}
+
+/* ---------- tooltip ---------- */
+#tip{position:fixed;z-index:80;pointer-events:none;background:var(--tip-bg);border:1px solid var(--border);border-radius:8px;padding:8px 11px;font-family:var(--mono);font-size:11.5px;color:var(--text);max-width:280px;box-shadow:0 10px 30px var(--shadow);opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+#tip.on{opacity:1;transform:none}
+
+@media (max-width:820px){
+  .wrap,.nav-inner{padding-inline:16px}
+  .nav-inner{gap:12px}
+  .brand span{display:none}
+  .nav-links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .stat-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pipe{flex-direction:column}
+  .pipe-stage{margin-right:0;margin-bottom:30px;min-width:0}
+  .pipe-arrow{right:auto;left:50%;top:auto;bottom:-27px;transform:translateX(-50%) rotate(90deg)}
+  .pipe-track,.pipe-dot{display:none}
+  .rung.r1,.rung.r2,.rung.r3,.rung.r4,.rung.rx{margin-left:0}
+  .layer{grid-template-columns:1fr;gap:10px}
+  .link{margin-left:24px}
+  section{padding-block:64px 52px}
+    .hero-legend,.motion-toggle{display:none}
+  .bars,.axis{grid-template-columns:minmax(78px,auto) 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+@media print{
+  body.armed .reveal:not(.in){opacity:1;transform:none}
+  body.armed .chart:not(.in) .bar{transform:none}
+  .v-fill{transform:none}
+  .skip-link,nav.top,#progress,.scroll-cue,.motion-toggle,.mode-toggle,#hero-canvas{display:none!important}
+  .hero{min-height:auto}
+  .card,.stat,.verdict-banner,.strike,.task,.rung,.layer{box-shadow:none}
+}
+
+/* The court grid and score strips echo JOVRA’s tennis capture interfaces. */
+.hero-content{max-width:1050px}.hero-sub{max-width:850px}.hero-legend{max-width:400px}.report-callout{font-size:1.12rem;line-height:1.7}.inline-link{font-weight:700}
+
+/* page additions */
+.own-list{list-style:none;display:grid;gap:10px;margin-top:22px}
+.own-list li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:var(--panel)}
+.own-list input{width:20px;height:20px;margin-top:3px;accent-color:var(--a1)}
+.own-list label{font-size:14.5px;color:var(--muted);min-width:0}
+.own-list label b{color:var(--text)}
+.who{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--a1)}
+td .mono,.card .mono,li .mono{overflow-wrap:anywhere}
+.keep3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));margin-top:26px}
+.keep3 ul{margin:10px 0 0 18px;font-size:14.5px;color:var(--muted)}
+.keep3 li{margin-bottom:8px}
+.keep3 li b{color:var(--text)}
+a.ref{color:var(--a1)}
+.hero-content{padding-bottom:330px}
+.hero .scroll-cue{display:none}
+@media (max-width:700px){.hero-content{padding-bottom:270px}}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<script>document.documentElement.lang="en";document.body.classList.add("enhanced-report");document.body.setAttribute("data-enhanced-score","18");document.body.setAttribute("data-palette-id","idc-video-suite-edit-bay-v2");</script>
+<a class="skip-link" href="#report">Skip to report</a><div id="progress" aria-hidden="true"></div><nav class="top" aria-label="Report sections"><div class="nav-inner"><div class="brand">IDC VIDEO SUITE <span>/ STATE OF THE UNION V2</span></div><div class="nav-links"><a href="#s0">Verdict</a><a href="#s1">Signals</a><a href="#s2">What changed</a><a href="#s3">Evidence</a><a href="#s4">Findings</a><a href="#s5">Method change</a><a href="#s6">Next</a><a href="#s7">Sources</a></div><button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="true" aria-label="Dark mode on. Switch to light mode"><i aria-hidden="true"></i> DARK</button></div></nav>
+<header class="hero" id="top"><canvas id="hero-canvas" role="img" aria-label="A timeline with four lanes, one per app. Each clip is one of the 26 open pull requests: 6 solid amber clips are verified slices from the video research, 1 pulsing blue clip is the pull request you authorised to merge, 4 blue outlines are the runner preparation, and 15 faint outlines are older or other-seat drafts." data-visual-thesis="Each clip is one open pull request on its app's lane. Solid amber clips passed independent verification and wait on your word. The pulsing clip is #25, authorised and stuck behind a CI service that starts no runner. The work is done faster than it can land."></canvas><div class="hero-fade" aria-hidden="true"></div><div class="hero-content"><div class="hero-eyebrow">IDC VIDEO SUITE / STATE OF THE UNION V2 / SIGNAL EDITION / 30 NOV 2026</div><h1>The work is verified.<br><em>The pipeline is the bottleneck.</em></h1><p class="hero-sub"><b>Six slices from your video research passed independent verification and sit as drafts across the four apps.</b> None has run in CI, because GitHub Actions on the personal account starts no runner. The pull request you authorised, Editor #25, is still unmerged for the same reason. Moving the suite into the organisation with working runners is now the highest-value step.</p><div class="hero-meta"><span class="hero-chip">DATE <em>30 NOV 2026</em></span><span class="hero-chip">OPEN PRS <em>26 ACROSS 4 REPOS</em></span><span class="hero-chip">STATUS <em>VERIFIED / NOT LANDED</em></span></div></div><div class="hero-legend"><div>ONE CLIP = one open pull request</div><div><b>Solid</b> verified slice 6 · <b>pulsing</b> authorised 1 · <b>blue outline</b> runner prep 4 · <b>faint</b> older 15</div></div><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">PAUSE MOTION</button><div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><span class="line"></span></div></header>
+<script type="application/json" id="hero-data">{"tracks": [{"name": "Video Editor", "clips": ["go", "slice", "slice", "slice", "prep", "other", "other", "other"]}, {"name": "Production Lab", "clips": ["slice", "prep", "other", "other", "other", "other", "other", "other", "other"]}, {"name": "RenderBrief", "clips": ["slice", "prep", "other", "other"]}, {"name": "Channel Booster", "clips": ["slice", "prep", "other", "other", "other"]}], "unit": "one clip per open pull request"}</script><script type="application/json" id="theme-spec">{"name": "Edit Bay Signal", "ethos": "An edit bay at night: slate desk, an amber tally light, and a timeline where every open pull request is a clip on its app's lane.", "defaultMode": "dark", "modeReason": "The subject is a video suite whose own apps open dark; light mode uses a paper-grey desk with the tally amber darkened to ink.", "personality": {"warm_cool": 0.45, "quiet_loud": 0.5, "organic_engineered": 0.8, "luminous_grounded": 0.6}, "sources": [{"kind": "subject", "ref": "Video Editor timeline and review page", "note": "lanes, clips and a playhead as the unit of progress"}, {"kind": "reference", "ref": "JOVRA State of the Union V2, Signal Edition", "note": "the owner's approved shell, re-themed rather than copied"}], "modes": {"dark": {"bg": "#090d15", "text": "#eef2f8", "a1": "#ffb454"}, "light": {"bg": "#f2f4f8", "text": "#131c2c", "a1": "#8a4a00"}}}</script><main id="report">
+<section id="s0" aria-labelledby="h-s0"><div class="wrap"><div class="sec-num">SECTION 00 / VERDICT</div><h2 id="h-s0">Built and checked, <span class="accent">waiting on a runner.</span></h2><p class="sec-lede"><b>The suite is in good shape and nothing is on fire.</b> Round 4 is merged on all four apps. Six further slices solve real creator problems and each one passed a verifier who did not write it. What is missing is a CI service that runs, and your word on which drafts to merge.</p><div class="grid c2"><div class="card"><h3><span class="tag">PROVEN</span>Round 4 is on every main</h3><p>The visual gauntlet and the cross-suite fixes merged in all four apps on 29 November: Lab #32, RenderBrief #11, Editor #27 and #28, Booster #40 and #42. The Booster merged through its own gate after all ten gates passed.</p></div><div class="card"><h3><span class="tag">PROVEN</span>Six verified slices</h3><p>Each fixes a problem from your two-video research: clipped words at joins, trims inside a word, no way to compare drafts, a stale cut that looked ready, labels that claimed too much, and rule checks that read like approval.</p></div><div class="card"><h3><span class="tag">OPEN</span>Nothing has run in CI</h3><p>Every job on the personal account fails in 1 to 3 seconds with no runner and no steps. This has held since 29 November in all four repos. All evidence so far is from local runs and independent verifiers.</p></div><div class="card"><h3><span class="tag">MOVED</span>The move to the organisation is prepared</h3><p>You chose to transfer the four repos and add a small hub repo. Four draft pull requests now let one variable pick the runner. I stopped before any transfer, because this session cannot see the organisation yet.</p></div></div><div class="stat-row"><div class="stat"><div class="val">6</div><div class="lbl">verified slices, all drafts</div></div><div class="stat"><div class="val">31</div><div class="lbl">independent verify rounds</div></div><div class="stat"><div class="val">6</div><div class="lbl">round-4 PRs merged on 29 Nov</div></div><div class="stat"><div class="val">26</div><div class="lbl">open pull requests in 4 repos</div></div><div class="stat"><div class="val">0</div><div class="lbl">CI runs that started a runner</div></div></div><p class="note">A slice is one user-facing problem fixed end to end. Slices vary in size, from 3 files to 38 commits, so the count is not a percentage of anything.</p><div class="verdict-banner"><p><b>Single highest-leverage move:</b> install the Claude GitHub app and Blacksmith on the Island-Dev-Crew organisation, so the four repos can transfer and every draft gets its first real CI run. The companion Plan of Attack lists the steps.</p></div></div></section>
+<section id="s1" aria-labelledby="h-s1"><div class="wrap"><div class="sec-num">SECTION 01 / SIGNALS</div><h2 id="h-s1">Four apps, <span class="accent">one board.</span></h2><p class="sec-lede">Each row is one app as it stands on its main branch, with the verified work waiting beside it. Every result here is from a local run or an independent verifier, never from CI.</p><div class="tbl-wrap evidence-visualization" data-evidence-source="GitHub pull request listings for the four repos, 30 Nov 2026; PR bodies #29 #30 #31 #33 #12 #43" data-visual-kind="status-board"><table><thead><tr><th>App</th><th>Main</th><th>Verified and waiting</th><th>State</th><th>Latest local checks</th></tr></thead><tbody><tr><td data-label="App"><b>Video Editor</b></td><td data-label="Main"><span class="mono">99a83f6</span></td><td data-label="Waiting">#25 authorised; #29, #30, #31 verified drafts</td><td data-label="State"><span class="pill warn">4 WAITING</span></td><td data-label="Checks">255 browser tests pass, 1 known failure that is also red on main</td></tr><tr><td data-label="App"><b>Production Lab</b></td><td data-label="Main"><span class="mono">751400d</span></td><td data-label="Waiting">#33 verified draft</td><td data-label="State"><span class="pill ok">1 WAITING</span></td><td data-label="Checks">177 unit and 588 browser tests pass, 0 fail</td></tr><tr><td data-label="App"><b>RenderBrief</b></td><td data-label="Main"><span class="mono">5277259</span></td><td data-label="Waiting">#12 verified draft</td><td data-label="State"><span class="pill ok">1 WAITING</span></td><td data-label="Checks">Verifier pass, round 3; exact-head release review still pending and not claimed</td></tr><tr><td data-label="App"><b>Channel Booster</b></td><td data-label="Main"><span class="mono">40a076d</span></td><td data-label="Waiting">#43 verified draft</td><td data-label="State"><span class="pill ok">1 WAITING</span></td><td data-label="Checks">3,483 tests pass; all ten gates exit 0 at the code head</td></tr><tr><td data-label="App"><b>CI on the personal account</b></td><td data-label="Main">all four</td><td data-label="Waiting">every pull request</td><td data-label="State"><span class="pill bad">NO RUNNER</span></td><td data-label="Checks">Jobs fail in 1 to 3 s with runner id 0 and no steps. One re-run failed the same way.</td></tr></tbody></table></div><p class="note">The Editor's one known failure is the Import example at 320 px in the local Chromium 158. It fails on main in that browser too.</p></div></section>
+<section id="s2" aria-labelledby="h-s2"><div class="wrap"><div class="sec-num">SECTION 02 / WHAT CHANGED</div><h2 id="h-s2">Since the handoff: <span class="accent">six problems solved.</span></h2><p class="sec-lede">Each slice started from a problem in your video research, was built by one agent, and was judged by a second agent from a fresh clone. A branch was pushed only after its verifier passed it.</p><div class="grid c2"><div class="card"><h3><span class="tag">Editor #29</span>Words clipped at a render's joins</h3><p>A Play across the join control on the review page, a re-check of each join after frame rounding, and review notes that ask before they are lost. A press on the player's bar now says what truly happened.</p></div><div class="card"><h3><span class="tag">Editor #30</span>Edit trims inside a spoken word</h3><p>Edit reads an optional transcript per part and says by each part when its kept window starts or ends inside a word.</p></div><div class="card"><h3><span class="tag">Editor #31</span>Versions of one edit looked unrelated</h3><p>Drafts says which plan and recipe each draft came from, and Compare plays two drafts on one clock with one sound. New on 30 November, stacked on #29.</p></div><div class="card"><h3><span class="tag">Lab #33</span>A stale or broken cut looked ready</h3><p>A cut counts as ready only when its bytes match the editor's check. The publish prep names the file and its hash. Notes past 50 are refused in plain words, never dropped.</p></div><div class="card"><h3><span class="tag">RenderBrief #12</span>Labels claimed more than was true</h3><p>Selected, Saved and Copied only show when the state supports them, and the editor kit says what blocks it.</p></div><div class="card"><h3><span class="tag">Booster #43</span>Rule checks read like approval</h3><p>The review shows four lens rows and says it is not an approval. A missed read says missed. Keep using is drafted only from 7-day reads, with its numbers.</p></div></div><div class="callout" style="margin-top:28px"><p><b>Also done in this session:</b> the follow-ups on #29 and #33 passed and are pushed; the compare slice passed and is draft #31; four draft pull requests (Lab #34, RenderBrief #13, Editor #32, Booster #44) let a variable pick the CI runner.</p></div></div></section>
+<section id="s3" aria-labelledby="h-s3"><div class="wrap"><div class="sec-num">SECTION 03 / EVIDENCE</div><h2 id="h-s3">What the numbers <span class="accent">actually say.</span></h2><p class="sec-lede">Two views: how much checking each slice took, and what the 26 open pull requests are.</p><div class="chart evidence-visualization" data-evidence-source="Workflow journals for waves 1 to 3 and the Booster fix loop; PR bodies" data-visual-kind="ranked-bars" role="figure" aria-label="Independent verify rounds per slice: Editor 29 took 8, Booster 43 took 7, Lab 33 took 6, Editor 30 took 4, Editor 31 took 3, RenderBrief 12 took 3"><div class="chart-title">Independent verify rounds before each slice passed</div><div class="chart-sub">31 rounds in all · each from a fresh clone · scale 0 to 8</div><div class="bars"><span class="bar-lbl">Editor #29</span><div class="bar-track" style="--ticks:8"><span class="bar" style="--v:100.00%;--c:var(--a1)" data-tip="8 rounds; the last four chased spoken-status edge cases" tabindex="0"></span><span class="bar-val" style="--v:100.00%">8</span></div><span class="bar-lbl">Booster #43</span><div class="bar-track" style="--ticks:8"><span class="bar" style="--v:87.50%;--c:var(--a1)" data-tip="7 rounds; round 6 found a false Promise line on one CLI path" tabindex="0"></span><span class="bar-val" style="--v:87.50%">7</span></div><span class="bar-lbl">Lab #33</span><div class="bar-track" style="--ticks:8"><span class="bar" style="--v:75.00%;--c:var(--a1)" data-tip="6 rounds" tabindex="0"></span><span class="bar-val" style="--v:75.00%">6</span></div><span class="bar-lbl">Editor #30</span><div class="bar-track" style="--ticks:8"><span class="bar" style="--v:50.00%;--c:var(--a1)" data-tip="4 rounds" tabindex="0"></span><span class="bar-val" style="--v:50.00%">4</span></div><span class="bar-lbl">Editor #31</span><div class="bar-track" style="--ticks:8"><span class="bar" style="--v:37.50%;--c:var(--a1)" data-tip="3 rounds" tabindex="0"></span><span class="bar-val" style="--v:37.50%">3</span></div><span class="bar-lbl">RenderBrief #12</span><div class="bar-track" style="--ticks:8"><span class="bar" style="--v:37.50%;--c:var(--a1)" data-tip="3 rounds" tabindex="0"></span><span class="bar-val" style="--v:37.50%">3</span></div></div><p class="reading">Reading: later rounds did find real faults, but narrow ones, such as a stale time after a double tap. Rounds past the third mostly cost time. Wave 3 alone used 16 agents and about 1.4 million tokens over 111 minutes.</p></div><div class="chart evidence-visualization" data-evidence-source="GitHub open pull request listings, 30 Nov 2026" data-visual-kind="waffle" role="figure" aria-label="26 open pull requests: 6 verified slices, 1 authorised to merge, 4 runner preparation, 4 other-seat drafts, 11 older"><div class="chart-title">The 26 open pull requests, one cell each</div><div class="chart-sub">Editor 8 · Lab 9 · RenderBrief 4 · Booster 5</div><div class="waffle" id="waffle" data-mix="w:6,o:1,t:4,m:4,r:11" aria-hidden="true"></div><p class="reading"><span class="pill ok">VERIFIED SLICE 6</span> <span class="pill bad">AUTHORISED, BLOCKED 1</span> <span class="pill info">RUNNER PREP 4</span> <span class="pill gray">OTHER SEAT 4</span> <span class="pill gray">OLDER 11</span></p><p class="reading">Reading: 11 of the 26 are from October and have not moved since. They are worth closing or deciding before the move, so the organisation starts with a readable queue.</p></div></div></section>
+<section id="s4" aria-labelledby="h-s4"><div class="wrap"><div class="sec-num">SECTION 04 / FINDINGS</div><h2 id="h-s4">Where things <span class="accent">stand in the way.</span></h2><p class="sec-lede">Six findings, most serious first. None is a defect in the apps. All are about landing the work.</p><div class="strikes"><div class="strike"><div class="sn">01 / HIGH · CONFIRMED</div><h4>CI on the personal account starts no runner</h4><p>Every job in all four repos fails within seconds with runner id 0 and no steps. One re-run failed identically. The likely cause is account-level, such as minutes or billing.</p><p class="fix">Move to the organisation with Blacksmith runners. Until then, local runs and independent verifiers are the only evidence.</p></div><div class="strike"><div class="sn">02 / HIGH · CONFIRMED</div><h4>Editor #25 is authorised and still unmerged</h4><p>You said to merge it on 29 November. It is signed off, but it has never had a green CI run, so I held it.</p><p class="fix">It merges as soon as its checks pass in the organisation. You can also tell me to merge it now on local evidence.</p></div><div class="strike"><div class="sn">03 / HIGH · CONFIRMED</div><h4>This session cannot see the organisation</h4><p>Only Navigata1 repos are visible here, so I can prepare the move but not perform or verify it.</p><p class="fix">Install the Claude GitHub app on Island-Dev-Crew, then start a session with those repos selected.</p></div><div class="strike med"><div class="sn">04 / MEDIUM · CONFIRMED</div><h4>Two seats touch the same code</h4><p>Lab #33 conflicts with the other seat's #31 in three places. Editor slices S3 and S5 wait on your decision about #26.</p><p class="fix">Decide #26 and #31 before or right after the move. Whichever merges second needs a merge and a re-check.</p></div><div class="strike med"><div class="sn">05 / MEDIUM · CONFIRMED</div><h4>The Booster merges a pull request the moment it is marked ready</h4><p>Its gate squash-merges any non-draft pull request that passes. That is by design, but it means marking #43 ready is the merge decision.</p><p class="fix">Keep #43 a draft until you want it merged. In the organisation, the gate also needs permission to write.</p></div><div class="strike med"><div class="sn">06 / MEDIUM · CONFIRMED</div><h4>Verifier evidence lives in a temporary folder</h4><p>Screens, probes and logs from 31 verify rounds are in this session's scratch space, which a restart can clear. The findings are kept in each pull request body.</p><p class="fix">CI in the organisation becomes the durable record. Nothing is lost that a pull request body does not already state.</p></div></div></div></section>
+<section id="s5" aria-labelledby="h-s5"><div class="wrap"><div class="sec-num">SECTION 05 / METHOD CHANGE</div><h2 id="h-s5">What to keep, change <span class="accent">and drop.</span></h2><p class="sec-lede">You asked what the faster models make unnecessary. This is my recommendation, based on what the last three waves actually cost and caught.</p><div class="keep3"><div class="card"><h3><span class="tag">KEEP</span>The parts that caught real faults</h3><ul><li><b>A verifier who did not write the code,</b> working from a fresh clone.</li><li><b>Every new test must fail on the base.</b> It is cheap and it stops tests that prove nothing.</li><li><b>The never-list</b> and the human gates. They cost nothing when followed.</li><li><b>One problem per pull request,</b> stated in the creator's words.</li></ul></div><div class="card"><h3><span class="tag">CHANGE</span>The parts that cost more than they return</h3><ul><li><b>Cap verify rounds at two.</b> After that, remaining notes go to you as a short list.</li><li><b>Let CI run the full suites.</b> Agents re-ran 6 to 9 minute browser suites two or three times per round.</li><li><b>Larger slices, fewer waves.</b> Follow-up waves for wording could ride the first build.</li><li><b>Merge sooner.</b> Stacked drafts conflict; a green, verified slice should land in days.</li></ul></div><div class="card"><h3><span class="tag">DROP</span>The parts the organisation replaces</h3><ul><li><b>Two-hour check-ins</b> that poll a CI service that never runs.</li><li><b>Hand-run gate evidence files</b> for gates CI can run. The terminal-only gate stays with a person.</li><li><b>The long handoff document.</b> The hub repo holds the roadmap and rules instead.</li><li><b>Per-round visual sweeps</b> at every width. Run them once, before sign-off.</li></ul></div></div><p class="note">These are recommendations, not changes already made. You mentioned more data points to add; send them and I will fold them in before anything here becomes the rule.</p></div></section>
+<section id="s6" aria-labelledby="h-s6"><div class="wrap"><div class="sec-num">SECTION 06 / NEXT MOVES</div><h2 id="h-s6">The next <span class="accent">six moves.</span></h2><p class="sec-lede">In order. The first three are the move itself and are detailed in the Plan of Attack.</p><div class="tasks"><div class="task"><span class="pill bad">P0</span><h5>Connect the organisation</h5><p>You: install the Claude GitHub app and Blacksmith on Island-Dev-Crew. This unblocks everything below.</p></div><div class="task"><span class="pill bad">P0</span><h5>Transfer the four repos</h5><p>You press Transfer on each repo, or I do it once a session can see the organisation. Drafts move with them.</p></div><div class="task"><span class="pill bad">P0</span><h5>First real CI run on every draft</h5><p>Me: set the runner variable, re-run each pull request once, and fix anything CI finds.</p></div><div class="task"><span class="pill warn">P1</span><h5>Merge #25, then decide the six slices</h5><p>You: #25 merges on green. Each slice needs your word, one at a time.</p></div><div class="task"><span class="pill warn">P1</span><h5>Decide the other seat's drafts</h5><p>You: #26, #31, #10 and #41. They gate S3, S5 and the Story import.</p></div><div class="task"><span class="pill gray">P2</span><h5>Close or decide the 11 older pull requests</h5><p>You, with my summary of each if you want one.</p></div></div></div></section>
+<section id="s7" aria-labelledby="h-s7"><div class="wrap"><div class="sec-num">SECTION 07 / METHOD</div><h2 id="h-s7">Evidence you can <span class="accent">check yourself.</span></h2><p class="sec-lede">Where each claim on this page comes from, and what it does not cover.</p><div class="grid c2"><div class="card"><h3>Sources</h3><p>GitHub pull request listings for the four repos on 30 November 2026. The body of each slice pull request, which carries its checks and its verifier's notes. The workflow journals for waves 1 to 3. The handoff at <span class="mono">docs/handoffs/2026-11-02-suite-round4/HANDOFF.md</span> in Grok-UI-test.</p></div><div class="card"><h3>Limits</h3><p>No number here comes from CI. Test counts are from local runs on Chromium 158. RenderBrief's exact-head release review is pending and is not claimed. Per-surface gauntlet scores are in the separate score report and are not repeated here.</p></div></div><p class="note">Score report: <a class="ref" href="https://claude.ai/artifact/7uE2aFiLMb39yZHtXMZxWu">W31 visual gauntlet scores</a>.</p></div></section>
+</main>
+<footer><div class="wrap"><div class="f-mark">IDC</div><div class="f-line">Snapshot <em>30 NOV 2026</em> · Evidence <em>GitHub listings, pull request bodies, verifier journals</em> · Design: <em>Signal enhanced</em> · theme <em>Edit Bay Signal</em><br>State of the Union v2 for the video suite. Companion: Suite Plan of Attack.</div></div></footer>
+<div id="tip" role="status" aria-live="polite"></div>
+<script>
+/* fail-safe: if anything below throws, never leave content hidden */
+window.addEventListener("error", function(){
+  document.body.classList.remove("armed");
+  document.querySelectorAll(".reveal,.chart,.v-timeline").forEach(function(e){ e.classList.add("in"); });
+});
+</script>
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement, body = document.body;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var noanim = location.hash === "#noanim";
+  var still = reduced || noanim;
+  var clamp = function(v, a, b){ return Math.max(a, Math.min(b, v)); };
+
+  /* ---- theme tokens: every canvas color is read from CSS, never hard-coded ---- */
+  var cssv = getComputedStyle(root);
+  function tok(name){ return cssv.getPropertyValue(name).trim(); }
+  function rgbOf(hex){
+    var h = String(hex).replace("#", "");
+    if(h.length === 3) h = h.split("").map(function(c){ return c + c; }).join("");
+    var n = parseInt(h, 16); if(!isFinite(n)) return "128,128,128";
+    return ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255);
+  }
+  var palette = {};
+  function readPalette(){
+    cssv = getComputedStyle(root);
+    palette = { a1: rgbOf(tok("--a1")), a2: rgbOf(tok("--a2")), text: rgbOf(tok("--text")), muted: rgbOf(tok("--muted")),
+      dim: rgbOf(tok("--dim")), bg: rgbOf(tok("--bg")), apps: [1,2,3,4,5,6,7].map(function(i){ return rgbOf(tok("--hue-" + i)); }) };
+  }
+  readPalette();
+
+  /* ---- dark / light switch: default comes from #theme-spec, a viewer's choice wins ---- */
+  var modeBtn = document.getElementById("mode-toggle");
+  function paintModeButton(){
+    if(!modeBtn) return;
+    var dark = root.getAttribute("data-mode") !== "light";
+    modeBtn.setAttribute("aria-pressed", String(dark));
+    modeBtn.setAttribute("aria-label", dark ? "Dark mode on. Switch to light mode" : "Light mode on. Switch to dark mode");
+    modeBtn.lastChild.textContent = dark ? " DARK" : " LIGHT";
+  }
+  paintModeButton();
+  if(modeBtn) modeBtn.addEventListener("click", function(){
+    var next = root.getAttribute("data-mode") === "light" ? "dark" : "light";
+    root.setAttribute("data-mode", next);
+    try { localStorage.setItem("signal-mode:" + location.pathname, next); } catch(e) {}
+    paintModeButton(); readPalette();
+    window.dispatchEvent(new CustomEvent("signal-mode", {detail:{mode: next}}));
+  });
+
+  /* ---- shared motion pause (hero, story, reel all listen) ---- */
+  var paused = still;
+  var motionBtn = document.getElementById("motion-toggle");
+  if(motionBtn){
+    if(still) motionBtn.hidden = true;
+    motionBtn.addEventListener("click", function(){
+      paused = !paused;
+      motionBtn.setAttribute("aria-pressed", String(paused));
+      motionBtn.textContent = paused ? "PLAY MOTION" : "PAUSE MOTION";
+      window.dispatchEvent(new CustomEvent("enhanced-report-motion", {detail:{paused: paused}}));
+    });
+  }
+
+  /* ---- waffle (counts from #waffle data attribute) ---- */
+  var waffle = document.getElementById("waffle");
+  if(waffle){
+    var frag = document.createDocumentFragment();
+    (waffle.getAttribute("data-mix") || "").split(",").forEach(function(pair){
+      var p = pair.split(":"); for(var i = 0; i < Number(p[1] || 0); i++){ var c = document.createElement("span"); c.className = "cell " + p[0]; frag.appendChild(c); }
+    });
+    waffle.appendChild(frag);
+  }
+
+  /* ---- reveals: anything on screen at load is never hidden ---- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  var parents = new Map();
+  revealEls.forEach(function(el){ var p = el.parentNode, i = parents.get(p) || 0; parents.set(p, i + 1); el.style.transitionDelay = (i % 8) * 70 + "ms"; });
+  var watched = revealEls.concat(Array.prototype.slice.call(document.querySelectorAll(".chart,.v-timeline")));
+  if("IntersectionObserver" in window && !still){
+    var vh = window.innerHeight || 800;
+    watched.forEach(function(el){ if(el.getBoundingClientRect().top < vh) el.classList.add("in"); });
+    body.classList.add("armed");
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {threshold:0, rootMargin:"0px 0px -10% 0px"});
+    watched.forEach(function(el){ if(!el.classList.contains("in")) io.observe(el); });
+  } else {
+    watched.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---- counters: markup holds the true value; animation only replays it ---- */
+  function fmt(v, el){
+    var dec = parseInt(el.getAttribute("data-decimals") || "0", 10), s = v.toFixed(dec);
+    if(el.getAttribute("data-group")) s = Number(s).toLocaleString("en-US");
+    return (el.getAttribute("data-prefix") || "") + s + (el.getAttribute("data-suffix") || "");
+  }
+  if("IntersectionObserver" in window && !still){
+    var cio = new IntersectionObserver(function(en){ en.forEach(function(e){
+      if(!e.isIntersecting) return; cio.unobserve(e.target);
+      var el = e.target, target = parseFloat(el.getAttribute("data-target")) || 0, t0 = null;
+      (function frame(t){ if(!t0) t0 = t; var k = Math.min((t - t0) / 1400, 1); el.textContent = fmt(target * (1 - Math.pow(1 - k, 3)), el); if(k < 1) requestAnimationFrame(frame); })(performance.now());
+    }); }, {threshold:.4});
+    document.querySelectorAll(".count").forEach(function(c){ cio.observe(c); });
+  }
+
+  /* ---- scrollspy ---- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var secs = navLinks.map(function(a){ return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+  if("IntersectionObserver" in window && secs.length){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        navLinks.forEach(function(a){
+          var on = a.getAttribute("href") === "#" + e.target.id;
+          a.classList.toggle("active", on);
+          if(on && a.parentNode.scrollWidth > a.parentNode.clientWidth){ a.parentNode.scrollLeft = a.offsetLeft - a.parentNode.offsetLeft - 40; }
+        });
+      });
+    }, {rootMargin:"-30% 0px -60% 0px"});
+    secs.forEach(function(s){ spy.observe(s); });
+  }
+
+  /* ---- tooltip for every [data-tip] mark ---- */
+  var tip = document.getElementById("tip");
+  function showTip(el){ var r = el.getBoundingClientRect(); tip.textContent = el.getAttribute("data-tip"); tip.classList.add("on");
+    var x = Math.min(Math.max(8, r.left + r.width / 2 - tip.offsetWidth / 2), window.innerWidth - tip.offsetWidth - 8);
+    var y = r.top - tip.offsetHeight - 10; if(y < 8) y = r.bottom + 10; tip.style.left = x + "px"; tip.style.top = y + "px"; }
+  function hideTip(){ tip.classList.remove("on"); }
+  document.querySelectorAll("[data-tip]").forEach(function(el){
+    el.addEventListener("pointerenter", function(){ showTip(el); });
+    el.addEventListener("pointerleave", hideTip);
+    el.addEventListener("focus", function(){ showTip(el); });
+    el.addEventListener("blur", hideTip);
+  });
+
+  /* ---- reading progress: one passive listener, one rAF; the hero reads the same value ---- */
+  var prog = document.getElementById("progress"), scrollP = 0, pending = 0;
+  function readScroll(){ pending = 0; var max = Math.max(1, root.scrollHeight - window.innerHeight); scrollP = clamp(window.scrollY / max, 0, 1); if(prog) prog.style.transform = "scaleX(" + scrollP + ")"; }
+  window.addEventListener("scroll", function(){ if(!pending) pending = requestAnimationFrame(readScroll); }, {passive:true});
+  readScroll();
+
+  
+  /* ---- hero: one lane per repo, one clip per open pull request. Counts come from #hero-data; colors from the theme. ---- */
+  var canvas = document.getElementById("hero-canvas"), hero = document.querySelector(".hero");
+  var data = null;
+  try { data = JSON.parse(document.getElementById("hero-data").textContent); } catch(e) { data = null; }
+  if(!canvas || !canvas.getContext || !data || !data.tracks) return;
+  var ctx = canvas.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, t = 0, paused = still, visible = true, raf = 0;
+  function size(){ W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function rr(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    var narrow = W < 700, n = data.tracks.length;
+    var bottom = H - (narrow ? 118 : 100), laneH = narrow ? 22 : 34, top = bottom - n * laneH;
+    var x0 = narrow ? 16 : 28, x1 = W - (narrow ? 16 : 28), span = x1 - x0;
+    var maxClips = 1; data.tracks.forEach(function(tr){ maxClips = Math.max(maxClips, tr.clips.length); });
+    var split = data.transfer ? x0 + span * 0.5 : x1, room = (data.transfer ? span * 0.5 : span) - 8;
+    var cw = Math.min(narrow ? 30 : 64, room / maxClips - 6), ch = Math.min(laneH - 8, 26);
+    ctx.lineWidth = 1;
+    for(var i = 0; i < n; i++){
+      var tr = data.tracks[i], y = top + i * laneH;
+      ctx.strokeStyle = "rgba(" + palette.text + ",.10)"; ctx.beginPath(); ctx.moveTo(x0, y + laneH - 0.5); ctx.lineTo(x1, y + laneH - 0.5); ctx.stroke();
+      for(var k = 0; k < tr.clips.length; k++){
+        var kind = tr.clips[k], cx = x0 + k * (cw + 6), cy = y + (laneH - ch) / 2;
+        var places = data.transfer ? [cx, split + 8 + k * (cw + 6)] : [cx];
+        for(var p = 0; p < places.length; p++){
+          var ghost = p === 1;
+          rr(places[p], cy, cw, ch, 4);
+          if(ghost){ ctx.setLineDash([3, 3]); ctx.strokeStyle = "rgba(" + palette.a2 + ",.55)"; ctx.stroke(); ctx.setLineDash([]); continue; }
+          if(kind === "slice"){ ctx.fillStyle = "rgba(" + palette.a1 + ",.9)"; ctx.fill(); }
+          else if(kind === "go"){ var pulse = paused ? 0.85 : 0.6 + 0.3 * Math.sin(t * 2.2); ctx.fillStyle = "rgba(" + palette.a2 + "," + pulse + ")"; ctx.fill(); }
+          else if(kind === "prep"){ ctx.strokeStyle = "rgba(" + palette.a2 + ",.9)"; ctx.lineWidth = 1.5; ctx.stroke(); ctx.lineWidth = 1; }
+          else if(kind === "hub"){ ctx.setLineDash([3, 3]); ctx.strokeStyle = "rgba(" + palette.a1 + ",.8)"; ctx.stroke(); ctx.setLineDash([]); }
+          else { ctx.strokeStyle = "rgba(" + palette.text + ",.28)"; ctx.stroke(); }
+        }
+      }
+    }
+    if(data.transfer){
+      ctx.setLineDash([6, 6]); ctx.strokeStyle = "rgba(" + palette.a1 + ",.7)"; ctx.beginPath(); ctx.moveTo(split, top - 10); ctx.lineTo(split, bottom + 6); ctx.stroke(); ctx.setLineDash([]);
+    }
+    var ph = x0 + ((paused ? 0.62 : (t * 0.035) % 1)) * span;
+    ctx.strokeStyle = "rgba(" + palette.a1 + ",.85)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(ph, top - 14); ctx.lineTo(ph, bottom + 6); ctx.stroke();
+    ctx.fillStyle = "rgba(" + palette.a1 + ",.95)"; ctx.beginPath(); ctx.moveTo(ph - 6, top - 20); ctx.lineTo(ph + 6, top - 20); ctx.lineTo(ph, top - 10); ctx.closePath(); ctx.fill();
+    ctx.lineWidth = 1;
+  }
+  var last = 0;
+  function frame(now){ raf = 0; if(!last) last = now; t += Math.min(0.05, (now - last) / 1000); last = now; draw(); if(!paused && visible) raf = requestAnimationFrame(frame); }
+  function kick(){ last = 0; if(!raf && !paused && visible) raf = requestAnimationFrame(frame); else draw(); }
+  readPalette(); size(); draw(); kick();
+  window.addEventListener("resize", function(){ size(); draw(); });
+  window.addEventListener("signal-mode", function(){ readPalette(); draw(); });
+  window.addEventListener("enhanced-report-motion", function(e){ paused = still || !!(e.detail && e.detail.paused); kick(); });
+  document.addEventListener("visibilitychange", function(){ visible = !document.hidden; kick(); });
+  if("IntersectionObserver" in window){ new IntersectionObserver(function(en){ visible = en[0].isIntersecting && !document.hidden; kick(); }).observe(canvas); }
+
+  /* ---- owner checklist: remembered in this browser only ---- */
+  Array.prototype.forEach.call(document.querySelectorAll(".own-list input[type=checkbox]"), function(box){
+    var key = "signal-move:" + location.pathname + ":" + box.id;
+    try { if(localStorage.getItem(key) === "1") box.checked = true; } catch(e) {}
+    box.addEventListener("change", function(){ try { localStorage.setItem(key, box.checked ? "1" : "0"); } catch(e) {} });
+  });
+})();</script>

@@ -61,8 +61,8 @@ The session resumed on 2026-11-29 from this handoff. What changed since 2026-11-
 
 | App | Problem solved | Branch | PR | Head | State |
 |---|---|---|---|---|---|
-| Editor | Words clipped at a render's joins: no way to listen across a join, frame rounding unchecked, review notes lost on close | `mission/video-slice-review-joins` | #29 | `2764a0f` | verifier pass, round 4; wave 2's four follow-ups passed verify 6 and are pushed |
-| Lab | A stale or broken cut looked ready; Publish looked ready with no cut; the prep named no file; notes past 50 were silently dropped | `mission/video-slice-checked-cut` | #33 | `e89cfce` | verifier pass, round 3; wave 2's six follow-ups passed verify 4 and are pushed |
+| Editor | Words clipped at a render's joins: no way to listen across a join, frame rounding unchecked, review notes lost on close | `mission/video-slice-review-joins` | #29 | `643c92c` | verifier pass, round 4; wave 2's four follow-ups passed verify 6 and are pushed |
+| Lab | A stale or broken cut looked ready; Publish looked ready with no cut; the prep named no file; notes past 50 were silently dropped | `mission/video-slice-checked-cut` | #33 | `aaf4da1` | verifier pass, round 3; wave 2's six follow-ups passed verify 4 and are pushed |
 | Editor | Edit trims a spoken word with no warning: no transcript, no hint by the part, nothing at the downloads | `mission/video-slice-edit-trims` | #30 | `6bc0705` | verifier pass, round 4 (wave 3: a part with no video says so; a borrowed transcript is named first and its stale file leaves the pill) |
 | RenderBrief | Labels claim more than is true: Selected always lit, the editor kit reports success while blocked, the save chip says Saved after another tab's change, a refused copy reads Copied | `mission/video-slice-honest-labels` | renderbrief #12 | `e9e12bb` | verifier pass, round 3; read cells stopped for the owner (no publish time stored) |
 | Booster | Rule checks read like approval ("Ship it"), missed reads look pending, "Keep using" drafted from use counts | `mission/video-slice-honest-checks` | [#43](https://github.com/Navigata1/channel-booster/pull/43) (draft) | `308562a` (code at `0d49430`, 38 commits, plus the evidence commit) | verifier passed round 7 at `0d49430`; the lead ran G1–G10 there, all exit 0 (G1 3483 passed, G8 227/227, G9 24/24), evidence `G<n>-VS1-2026-11-30.txt`. Do not mark it ready: `gates.yml` squash-merges on "ready". Next push takes out the `[house]` tag on the Thumbnail QA line |
@@ -79,6 +79,16 @@ The session resumed on 2026-11-29 from this handoff. What changed since 2026-11-
   - **CI check-ins:** check-ins 1 to 3 on #25 found no runner and no owner reply. A combined check-in every 2 hours now watches #25 and the slice PRs, re-running each once when Actions works again.
   - The verifiers' minor notes are in each PR body and in the lane folders, `S/slices/<app>/verify*-out/`, which are ephemeral.
   - The Lab slice conflicts with the other seat's #31 in `cutState`, `Here` and `lab.edit`.
+  - **Wave 3 is done** (30 Nov). All three lanes passed and are pushed:
+    - Editor #29 follow-ups at `643c92c` (verify 8): a bar press during a part's Play never says "Paused", the stopped-at time is the press's own, including a double tap.
+    - Lab #33 follow-ups at `aaf4da1` (verify 6): Home names films the editor's list no longer has beside what it says of the rest.
+    - The compare slice at `81cce9b` (verify 3) is draft **video-editor #31**, base `mission/video-slice-review-joins` (stacked on #29). It merges cleanly with #29's head, #25 and #30.
+- **The move to the organisation** (owner's instruction, 30 Nov). Decisions: transfer the four repos into the `Island-Dev-Crew` organisation, all private, plus a small hub repo; open drafts move as drafts and CI decides; Blacksmith runs CI there.
+  - Prepared: four draft PRs make the runner a variable, `runs-on: ${{ vars.CI_RUNNER || '<old label>' }}`: Lab #34, RenderBrief #13, Editor #32, Booster #44 (branch `mission/org-runner-variable` in each). Booster #44 edits the gate, so a person merges it.
+  - **Stopped before any transfer.** This session sees only Navigata1 repos. The owner installs the Claude GitHub app and Blacksmith on the organisation first.
+  - To check at the move: on GitHub's free plan organisation variables don't reach private repos, so `CI_RUNNER` may need setting per repo; the Booster's merge job needs workflows allowed to write; the Booster's gate clones the public `Navigata1/archipelago`.
+  - The two owner reports are in `org-move/` with their generator (`build_pages.py` needs the owner's JOVRA shell file as its first argument): State of the Union https://claude.ai/artifact/UDLjcYXJ16a4ui9kFnQcZg and Plan of Attack https://claude.ai/artifact/YZdtas4ZJQHuCVvfPjLiy4.
+  - Method changes proposed to the owner, not yet adopted: cap verify rounds at two, let CI run the full suites, larger slices in fewer waves, drop the polling check-ins once CI works. The owner has more data points to send first.
 - **Owner questions** (from `video/mapping/synthesis.md` §5):
   1. #25's edge method as the standard, or #26's handle?
   2. One Story page or two?
