@@ -1,0 +1,1759 @@
+{
+ "generatedAt": "2026-11-29",
+ "round": 4,
+ "final": false,
+ "critic": "cross-suite re-check (round 4 fixes)",
+ "repos": {
+  "lab": "3669a66",
+  "renderbrief": "397279d",
+  "editor": "93ba2ca",
+  "booster": "67fe5c2"
+ },
+ "bases": {
+  "lab": "d1d20a0",
+  "renderbrief": "f0a6fd8",
+  "editor": "489a936",
+  "booster": "4e45fab"
+ },
+ "branch": "mission/w31-round4-suite in all four (Lab PR #32, RenderBrief PR #11, Editor PR #27, Booster PR #42)",
+ "headsNote": "Each head fetched from its local repo into my own clone (work/<app>) and checked out by SHA: Lab 3669a66d7474, RenderBrief 397279d65646, Editor 93ba2ca3f61e, Booster 67fe5c28eb48; bases likewise in work/base (d1d20a09f043, f0a6fd89ab79, 489a93653b44, 4e45fab6fe96). No branch moved during the run (the local branches still point at the four heads).",
+ "method": "Rebuilt the critic's probes from round 4's method and evidence (scripts/): names.cjs (every new-tab link's computed name vs its rendered words, Chromium's own accessible-name computation; axe Label in Name per state), shellbar.cjs (the hard bar), sx.cjs (ring, still, apps200, side200, rail200, head200, measure, copy, narrow, wordmark, railfocus), accept.cjs and footers.cjs (section 5), tips200.cjs, ringdetail.cjs, deskfonts.cjs, render-check.mjs, shots.cjs + sheets.sh (pairs). Every probe ran at head and at base on the same ports (Lab launcher 4310 with RenderBrief 4311, Editor home 4312, the Desk from file://), one browser job at a time under nice -n 10, Chromium 158.0.8127.36, Playwright 1.63, axe-core 4.13.0 loaded from my Lab clone (never added to any repo). 200% text by the suite's method (every computed font size and line height doubled). Diffs base..head read in full for the never-list. The four repos' own CI suites were not re-run; I relied on code reading, my probes and the Desk render check.",
+ "counts": {
+  "blocker": 0,
+  "major": 1,
+  "minor": 2,
+  "polish": 2
+ },
+ "suitePasses": false,
+ "verdict": "The suite does not pass at these four heads, on one major: SX-46, which is also why SX-34 is only partly fixed in the Editor. Every new-tab link in the Lab (27), RenderBrief (26) and the Desk (40) now starts with its visible words and ends ' (new tab)', and the Booster row reads 'Open from the Lab: Channel Booster (new tab)' on all 16 RenderBrief and Editor surfaces; but the Editor home's Cuts 'Open in Studio' (11 links) and Drafts 'Open review' (2) are named 'Open <cut> in Studio (new tab)' and 'Open the review of <draft> (new tab)', which axe's label-content-name-mismatch rates serious at 1440 and 390 (WCAG 2.5.3, Level A, the class round 4 graded major). They are unchanged since 489a936 and outside round 4's sample, so the fixer's tests never reached them. The fix is three strings in editor-home/home.mjs, one pin rewrite that needs the lead's ruling, and Label in Name on all seven home pages. Everything else holds: SX-35 to SX-45 are fixed or hold in every app, measured against the bases; no SX-01 to SX-33 item regressed; every suite-spec section 5 acceptance item passes; the never-list is clean in all four diffs; the shell's axe, contrast, target and sideways-scroll bar is clean at 390/768/1024/1440 in both themes and at 200% text. New beside SX-46: two minors that are present at the bases (SX-47 focus rings cut at the end of the Desk's and the Lab's phone rails; SX-49 long tooltips that scroll without keyboard access at 200% text) and two polish items (SX-48 RenderBrief's rail-foot ring at 1024/200%, new at the head; SX-50 rel recipes). Read as one product the four still share one frame, header, switcher, hover card, Settings, footer and focus behaviour, each with its own identity; this round removed most of round 4's drift (pressed ring, hover-on-move, Apps card at 200%, Copy announcements, prose measure, wordmark home, page-title focus).",
+ "spec": "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w31/suite/round0/suite-spec.md",
+ "acceptance": [
+  {
+   "item": "0. Setup: the Lab launcher starts RenderBrief on 4311 (SX-29)",
+   "passed": true,
+   "detail": "Fresh clones under work/ (heads) and work/base/ (bases). pnpm install --frozen-lockfile --offline and pnpm build in the Lab and RenderBrief (exit 0); the Editor got a copy of the main checkout's node_modules (identical lockfile, includes the new dev-only @axe-core/playwright); npm ci --offline --ignore-scripts in the Booster clone. start.sh: nice -n 10 node scripts/start-lab.mjs --no-open with IDC_RENDERBRIEF_ROOT and IDC_VIDEO_EDITOR_ROOT at my clones started RenderBrief on 4311 itself (/api/services renderbrief http://127.0.0.1:4311, editorInventoryAvailable true); Editor home on 4312 with a fresh lived fixture (the repo's own makeProject media 'some'); the Desk from file://. The committed Desk index.html equals an in-memory renderDesk() of the head (md5 c1f3f2b7fece29446ef5c6e89c4fe103, 1,196,817 B). SIGTERM by PID stopped 4310 and 4311 together, and 4312; all three free at the end."
+  },
+  {
+   "item": "1. Header 64 px; mark at x 100; last control at x 1340; Apps/chips/action 32 px r >= 16; no filled primary",
+   "passed": true,
+   "detail": "accept-head.log at 1440 dark and light: every header 64 px (Lab Home, RenderBrief /projects, /studio, /showcase, / and /identity, Editor home, Workbench, review.html, Desk); mark at 100; last control 1340 (RenderBrief's Ctrl K) and the theme pair's container to 1340 (its segments end at 1336 inside the 3 px padding and 1 px edge); Apps 32 r999; chips 32 r999; no filled primary in any header."
+  },
+  {
+   "item": "2. Apps card: 380 px, r12, 12/14; 12 px closing line with a rule; You're here mono 12 no border; code chips r8; Open with svg, no arrow glyph; text verbatim",
+   "passed": true,
+   "detail": "accept-head.log: every card 380 (358 at 390), r12, 12/14, 13 px; closing 12 px with its 1 px rule (RenderBrief's is the last row's border, as before); You're here IBM Plex Mono 12 (RenderBrief's pill carries its 1 px edge in the fill colour, unchanged code); every command an r8 code chip (RenderBrief's now white-space normal, the SX-37 proposal; one line at 100%); every Open holds an svg, no glyph; all ten verbatim strings present on every surface, the Showcase showing none."
+  },
+  {
+   "item": "3. Hover cards r12, 12/14, 13 px, --shadow-pop; Light card >= panel",
+   "passed": true,
+   "detail": "accept-head.log: r12, 12/14, 13 px, 0 12px 32px at .5 (dark) / .16 (light), 6 to 7 px from the trigger, top layer; Light card luminance 0.991 (Lab) and 1.0 (Editor, Workbench, review.html, Desk)."
+  },
+  {
+   "item": "4. Type: titles 28 (24 at 390), work objects 36 (30); card labels mono 12 caps; body 14; pills mono 12 sentence case",
+   "passed": true,
+   "detail": "accept-head.log, every page of all four at 1440 and 390: titles 28/24 (Lab Barlow Condensed, RenderBrief h1, Editor Instrument Serif, Desk Syne); Lab Production and RenderBrief Studio/Showcase 36/30; body 14 (Showcase 16 as before); pills IBM Plex Mono 12, no transform."
+  },
+  {
+   "item": "5. Controls: .btn 36 pill, .btn.sm 28; fields 40 r12; field borders >= 3:1; rail current >= 3:1; ring on option pills",
+   "passed": true,
+   "detail": ".btn 36, .btn.sm 28 (32 on a phone), fields 40/12 (RenderBrief /projects' search input 38/0 inside its 40 px r12 box, unchanged code). Field-border, rail-current and option-pill rules are untouched by all four diffs (checked line by line); the pressed theme segment now carries its ring (SX-35)."
+  },
+  {
+   "item": "6. Footer format and left edge = main left",
+   "passed": true,
+   "detail": "footers-head.log: 'Production Lab 0.1.0 · 3669a66 · About', 'RenderBrief 0.1.0 · 397279d65646 · About', 'Video Editor 2.0.0 · 93ba2ca · About' (home, Workbench, review.html), 'Channel Booster 0.1.0 · 572ff3cc1060 · About'; text left = main's content left: 336/16, Workbench 100, review.html 240, Desk 336/16; RenderBrief brand pages keep their brand footers (D5)."
+  },
+  {
+   "item": "7. Titles end with ' · <App>' or equal it; favicons differ; no shared mark",
+   "passed": true,
+   "detail": "accept-head.log: every page title matches; four distinct favicons (the Desk's data-URI icon byte-identical to its base)."
+  },
+  {
+   "item": "8. 'Match my device' with OS Light presses Light (Lab, Editor, Desk)",
+   "passed": true,
+   "detail": "Stored 'system', colorScheme light: Dark:false Light:true before and after reload in all three; Lab theme-color #121211 = its carbon header."
+  },
+  {
+   "item": "9. Phone 390: <= 2 rows, <= 112 px, row 1 mark + Apps + theme pair (RenderBrief Ctrl K), no sideways scroll",
+   "passed": true,
+   "detail": "Lab 101, RenderBrief 101 (brand pages 97, Showcase 64), Editor 103 (review.html 63), Desk 107; row 1 holds mark, Apps and pair (Ctrl K); 0 px sideways on every shell run. Under 360 px: SX-43, ruled."
+  },
+  {
+   "item": "10. Paired sheets regenerated",
+   "passed": true,
+   "detail": "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/pairs: headers, Apps cards, hover cards, Settings, footers at 1440 dark/light and 390 dark, plus headers and Apps cards at 1024 and 390 with 200% text. Judged by eye: still one suite (same frame, header order, card anatomy, Settings layout, footer), each with its own identity; the pressed ring now reads the same in the Lab, the Editor and the Desk."
+  },
+  {
+   "item": "Housekeeping: servers stopped, repos unchanged, nothing remote",
+   "passed": true,
+   "detail": "Every probe context aborted requests off 127.0.0.1/file:/data:; the Desk made 0 requests (deskfonts.log). Servers stopped by PID; 4310, 4311, 4312 free. My eight clones clean at their SHAs; /home/user checkouts untouched (still at the four heads, clean). No Desk server, launch key or cookie used; BOOSTER_ALLOW_NONINTERACTIVE_COMMIT never set; G9 not run."
+  }
+ ],
+ "neverList": {
+  "lab": "Clean. No storage key, format, route, id, data-human-gate, CSP or header change; nothing removed or hidden; no test skipped or weakened (every axe run now goes through tests/helpers.ts axe() with Label in Name added; new tests use the file's existing desktop-project skip pattern); no pin rewritten; no dependency; no model name. One visible-words change (Edit stage link) - lead decision.",
+  "renderbrief": "Clean. No key, route, id, CSP or header change; nothing hidden (the truth-label commit keeps a disclosure whole); pins rewritten only where the fix moves them, each named in its commit (993852c: the SX-34 names under the ruling, in label-in-name, app-shell, settings-page, shell.spec and visual-bar; 042ac91: three focus-on-main pins; 99a6809: the projects-page tip test given distinct pointer positions; 5629c84: place.test.ts's clamp test) - each moves exactly what its fix moves; no dependency; no model name (provider names are app data).",
+  "editor": "Clean apart from one lead decision: a new dev-only dependency, @axe-core/playwright 4.13.0 (no runtime dependency; REVIEW_CSP and PAGE_CSP unchanged). One pin rewritten and named (0713a29: linkWords markup); no tested name moved; shared shell CSS changed in index.html and synced to workbench.css and refused.html.",
+  "booster": "Clean. No storage key, format, route, id or data-human-gate change; desk-server headers untouched; 4 pins rewritten and named (e64139a: 72ch -> 64ch; 67fe5c2: three hint pins); no new dependency (fonts are files, npm pack only into scratch); index.html equals a fresh render; fonts are the Fontsource 5.3.0 files (SHA-256s match NOTICE and render.mjs FONTS), OFL 1.1 texts shipped in dashboard/fonts/ and quoted in index.html; 0 font or network requests; same family names; Syne 700 renders the same widths as the old variable file (wordmark 179.9 px, every stage title unchanged), page heights unchanged except Settings +19 px from SX-41's rewrap; Plex Mono 600 (synthesized) on the current rail count is now 500. BOOSTER_ALLOW_NONINTERACTIVE_COMMIT never set, G9 not run."
+ },
+ "knownItems": [
+  {
+   "item": 1,
+   "topic": "New-tab link names",
+   "settled": "SX-34 fixed in the Lab, RenderBrief and the Desk; partly in the Editor (SX-46)."
+  },
+  {
+   "item": 2,
+   "topic": "Pressed ring, hover on move, Apps card at 200%",
+   "settled": "SX-35, SX-36, SX-37 fixed wherever named; references hold."
+  },
+  {
+   "item": 3,
+   "topic": "Enlarged text",
+   "settled": "SX-38, SX-39, SX-40 fixed; the Editor home header takes a 4th row at 390/200% (209 px, was 167) as the cost of keeping the pair right and \"Folder:\" whole."
+  },
+  {
+   "item": 4,
+   "topic": "Copy, measure, wordmark, rail focus",
+   "settled": "SX-41, SX-42, SX-44, SX-45 fixed; SX-43 accepted under the ruling."
+  },
+  {
+   "item": 5,
+   "topic": "Beyond the SX list",
+   "settled": "SX-46 (major), SX-47 and SX-49 (minor, pre-existing), SX-48 and SX-50 (polish)."
+  }
+ ],
+ "hardBar": {
+  "method": "shellbar.cjs: Lab Home, RenderBrief Projects, Editor home, Workbench, review.html, Desk Today; dark and light (RenderBrief one look); 1440, 1024, 768, 390; 100% and 200% text (every font doubled). axe-core 4.13 (from my Lab clone) with wcag2a/aa/21a/21aa/22aa plus label-content-name-mismatch, on the page, with the Apps card open and with a tooltip card open; targets of every header, rail, footer and Apps-card control (24 px, 32 at 390); sideways scroll; a Tab walk from a fresh load through skip link, header and rail checking a 2 px ring at >= 3:1, the ring reach inside the window and its scroller, and the control uncovered. 88 runs. names.cjs adds axe Label in Name on every page of every app; tips200.cjs every tooltip at 200%.",
+  "axe": "0 violations on all 88 page and Apps-open runs. With a tooltip open: 0 except review.html's 'About' at 200% text (scrollable-region-focusable, serious; same at base; SX-49). RenderBrief's 200% runs report avoid-inline-spacing, which is the 200% method's own inline !important line-heights (discounted). Label in Name beyond the shell: the Editor's #cuts and #drafts fail (SX-46).",
+  "contrast": "axe colour-contrast 0 in every run; pressed-segment ring 10.31 to 17.77:1; focus ring 15.99 to 17.65:1 against its surface.",
+  "targets": "0 shell controls under 24 px (32 at 390) in any app, at 100% and 200%, Apps card included.",
+  "sideways390": "0 px on every shell run and on every page of all four apps at 390 and 768 with 200% text (side200).",
+  "focus": "Every stop shows the 2 px solid ring at a 2 px offset and is uncovered (Lab 13, RenderBrief 14 to 15, Editor home 14, Workbench 7, review.html 5 to 6, Desk 21 stops). Cut by the window or its scroller: Desk rail at 390/100% (3 stops) and header at 1440/200% (4 stops), Lab rail at 390/200% (2 stops) - all as at the bases (SX-47); RenderBrief rail foot at 1024/200% (1 stop, new; SX-48).",
+  "holds": "Yes on axe, contrast, targets and sideways scroll at the shell; the focus-ring clause fails strictly at the stops in SX-47 (pre-existing) and SX-48 (new polish).",
+  "log": "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/shellbar-head.log"
+ },
+ "sx": [
+  {
+   "id": "SX-01",
+   "severityRound0": "major",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds at d1d20a0: the Lab's carbon/paper split-square mark inline in the header and as its favicon (b6b6b0edcc88); RenderBrief keeps the Scene Aperture (40bd87682919); four favicons, none shared."
+  },
+  {
+   "id": "SX-02",
+   "severityRound0": "major",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab",
+    "renderbrief",
+    "editor",
+    "booster"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: every header 64 px with the mark at x 100 and the last control at 1340, the Workbench, review.html and RenderBrief's brand pages included (extra-heads.log); main at x 336 behind the 208 px rail and 28 px gap."
+  },
+  {
+   "id": "SX-03",
+   "severityRound0": "major",
+   "severityRound1": "polish",
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "booster"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: buttons 36/28 r999, fields 40 r12, cards r16 18/20 in all four; Compact 32/36 (compact.log identical to round 3)."
+  },
+  {
+   "id": "SX-04",
+   "severityRound0": "major",
+   "severityRound1": "polish",
+   "severityRound2": "polish",
+   "severityRound3": "polish",
+   "statusRound3": "remaining",
+   "apps": [
+    "editor"
+   ],
+   "status": "remaining",
+   "severity": "polish",
+   "ruling": "accepted difference: decisions.md, round 3 additions, Editor ruling 3 (V2-18)",
+   "evidence": "No regression at the heads: Editor Copy 66/66 on home, Workbench and review.html (copywidth-head.log); still the ruled difference (Lab and RenderBrief 56, Desk 54, which grow to 68/66 on \"Copied\" exactly as at their bases).",
+   "statusRound4": "remaining",
+   "evidenceRound4": "Unchanged and ruled on: the Editor's Copy is 66 px on home, the Workbench and now review.html too (68 in round 3; review.html carries IBM Plex Sans since round 4), against 56 in the Lab and RenderBrief and 54 on the Desk, because it reserves the width of 'Copied' and 'Selected'. copy-width.log: each app's Copy keeps its width after a click (56/56, 56/56, 66/66, 54/54); startline.log: review.html's Copy 66 at 1440 and 390. Recorded, not open."
+  },
+  {
+   "id": "SX-05",
+   "severityRound0": "major",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "editor"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: the Workbench and review.html carry the suite header (64 px, 100 to 1340), the theme pair, the footer with the build hash and the verbatim four-row switcher with chips and SVG Open arrows (apps-dump.log identical to round 3)."
+  },
+  {
+   "id": "SX-06",
+   "severityRound0": "major",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab",
+    "renderbrief",
+    "editor",
+    "booster"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds on all 34 pages at 1440 and 390: titles 28/24, work objects 36/30 (RenderBrief's Studio and Showcase now in Gelasio, per the round-4 ruling), heads stacked."
+  },
+  {
+   "id": "SX-07",
+   "severityRound0": "major",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab",
+    "renderbrief"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: deep scan LOW = [] in all seven app/theme pairs; lowest field border 3.54:1."
+  },
+  {
+   "id": "SX-08",
+   "severityRound0": "major",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab",
+    "renderbrief",
+    "editor",
+    "booster"
+   ],
+   "status": "fixed",
+   "evidence": "No regression: rail CSS unchanged except RenderBrief's grid track (minmax(--rail-w, min-content)); current item ring and contrast unchanged; SX-39 fixed.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: rail current --fill-selected with a 1 px --ink border (15.35 to 17.65:1), weight 600, aria-current=page. At 200% text RenderBrief's 88 px icon rail lets its labels out of the pill: SX-39."
+  },
+  {
+   "id": "SX-09",
+   "severityRound0": "major",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab",
+    "renderbrief",
+    "editor",
+    "booster"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: option pills 36 px, drawn 14 px dot, checked --fill-selected + 1 px --ink, ring on the pill (opt-focus.log identical); Settings layout as round 3 (settings-1440-dark-2x2.png)."
+  },
+  {
+   "id": "SX-10",
+   "severityRound0": "minor",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab",
+    "renderbrief",
+    "editor",
+    "booster"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: 32 px header pills, --line-strong edge, 13/500 --ink; chips 12 px body face --muted; order mark, Apps, space, chips, app control, theme pair; no filled primary. Enlarged-text layouts compared under SX-40."
+  },
+  {
+   "id": "SX-11",
+   "severityRound0": "minor",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab",
+    "renderbrief",
+    "editor",
+    "booster"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds at 390: two rows (101/101/103/107 px), row 1 mark + Apps + compact pair (RenderBrief Ctrl K). Under 360 px see SX-43."
+  },
+  {
+   "id": "SX-12",
+   "severityRound0": "minor",
+   "severityRound1": "polish",
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "renderbrief"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: 'Saved in this browser' in the Lab, RenderBrief and the Desk, short 'Saved' at 390; the Editor's 'Folder: lived' and its warn 'Not saved: this tab only' on the Workbench."
+  },
+  {
+   "id": "SX-13",
+   "severityRound0": "minor",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab",
+    "renderbrief",
+    "editor",
+    "booster"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds for look and the measured behaviour (r12, 12/14, 13/19.5, --shadow-pop, closed at 60 ms and open at 360 ms, 6 px gap, top layer, Escape) in all four. What opens a card now differs: SX-36."
+  },
+  {
+   "id": "SX-14",
+   "severityRound0": "minor",
+   "severityRound1": "polish",
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds as specified: 28 px segments at 1440, a 40 px sun/moon pair on a phone, Match my device presses Light in the Lab, Editor and Desk. The pressed segment's edge now differs: SX-35."
+  },
+  {
+   "id": "SX-15",
+   "severityRound0": "minor",
+   "severityRound1": "polish",
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "renderbrief",
+    "editor"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: one footer recipe at 1440 and 390 (32 px above in all four); review.html reads 'Video Editor 2.0.0 · 489a936 · About' like home and the Workbench."
+  },
+  {
+   "id": "SX-16",
+   "severityRound0": "minor",
+   "severityRound1": "polish",
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: notices are a 3 px tone rule on a tone-soft fill with a 16 px icon, 13 px, 10/14 (deep.log identical to round 3)."
+  },
+  {
+   "id": "SX-17",
+   "severityRound0": "minor",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab",
+    "renderbrief",
+    "editor",
+    "booster"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: --warn #F5934A / #8F4300 (hue 26/28) in all four; ambers 38 to 44; --good 132 to 145; --bad 351 to 7."
+  },
+  {
+   "id": "SX-18",
+   "severityRound0": "minor",
+   "severityRound1": "minor",
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: every gate runs Cancel then the decision, right-aligned at 1440 and stacked full width at 390 (dialogs.log identical apart from the Lab's removal gate sitting 2 px higher at 390)."
+  },
+  {
+   "id": "SX-19",
+   "severityRound0": "minor",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab",
+    "renderbrief",
+    "editor",
+    "booster"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: secondary --panel-2 with --line-strong; disabled at full opacity; no brightness filter."
+  },
+  {
+   "id": "SX-20",
+   "severityRound0": "minor",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab",
+    "renderbrief",
+    "editor",
+    "booster"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: every status pill IBM Plex Mono 12, sentence case, 22 px on all 68 page captures."
+  },
+  {
+   "id": "SX-21",
+   "severityRound0": "minor",
+   "severityRound1": "polish",
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab",
+    "editor",
+    "renderbrief"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: the 12 px lucide chevron rotating 90 degrees; summaries 13 px/400 --muted (disclosure.log identical)."
+  },
+  {
+   "id": "SX-22",
+   "severityRound0": "minor",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "editor"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: Editor home and the Workbench in IBM Plex Sans (body 14); review.html now carries IBM Plex Sans, IBM Plex Mono and Instrument Serif as data and sets its title like the home's (round-4 decision), so its Copy is 66 px like the home's."
+  },
+  {
+   "id": "SX-23",
+   "severityRound0": "minor",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "renderbrief"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: the switcher on / and /identity, none on the Showcase; Settings › Appearance carries the one-look line."
+  },
+  {
+   "id": "SX-24",
+   "severityRound0": "minor",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab",
+    "renderbrief",
+    "editor",
+    "booster"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds (D1): Tab passes Apps (the next stop is the first chip), Enter opens it, Escape returns focus to Apps, in all four at 1440 and 390; tooltip cards open on hover and focus."
+  },
+  {
+   "id": "SX-25",
+   "severityRound0": "minor",
+   "severityRound1": "minor",
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "renderbrief",
+    "editor",
+    "booster"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: Compact reaches the shared tokens in all four; text size never changes."
+  },
+  {
+   "id": "SX-26",
+   "severityRound0": "polish",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab",
+    "renderbrief",
+    "editor",
+    "booster"
+   ],
+   "status": "fixed",
+   "evidence": "Holds: titles \"<Page> · <App>\" on every page probed; four favicons, distinct (Lab b6b6b0edcc88, RenderBrief 40bd87682919, Editor 88a042c7efa4; the Desk's data-URI icon byte-identical to its base).",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: '<Page> · <App>' titles, the homes the app name alone, four favicons with round 3's hashes."
+  },
+  {
+   "id": "SX-27",
+   "severityRound0": "polish",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds (D2): the Lab's card shows every non-current row's start line and its live pills (Running, Outputs list connected)."
+  },
+  {
+   "id": "SX-28",
+   "severityRound0": "polish",
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "renderbrief"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: RenderBrief's h1 and the others' h2 at 28 px (24 at 390)."
+  },
+  {
+   "id": "SX-29",
+   "severityRound0": null,
+   "severityRound1": "blocker",
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "lab",
+    "renderbrief"
+   ],
+   "status": "fixed",
+   "evidence": "Holds: the launcher started RenderBrief on 4311 from my clone at head and at base (/api/services renderbrief http://127.0.0.1:4311, editorInventoryAvailable true); SIGTERM to the launcher by PID freed 4310 and 4311.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: the launcher started RenderBrief on 4311 from my clone; the Apps card shows it Running with Open; stopping the Lab stopped 4311."
+  },
+  {
+   "id": "SX-30",
+   "severityRound0": null,
+   "severityRound1": "minor",
+   "severityRound2": "polish",
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "editor",
+    "booster",
+    "renderbrief"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: phone Settings list 32 px pills in two rows in all four (toc390.log identical)."
+  },
+  {
+   "id": "SX-31",
+   "severityRound0": null,
+   "severityRound1": "polish",
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "renderbrief"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: the brand header on / and /identity is 64 px at 1440 (mark 100, Open workspace ends at 1340) and 97 px in two rows at 390 with Apps on row 1."
+  },
+  {
+   "id": "SX-32",
+   "severityRound0": null,
+   "severityRound1": null,
+   "severityRound2": "polish",
+   "severityRound3": null,
+   "statusRound3": "fixed",
+   "apps": [
+    "renderbrief"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Holds: the brand header at 390 runs from x 16 to 374 on / and /identity."
+  },
+  {
+   "id": "SX-33",
+   "severityRound0": null,
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": "polish",
+   "statusRound3": "new",
+   "apps": [
+    "booster"
+   ],
+   "status": "fixed",
+   "evidence": "No regression at the heads: the acceptance run (accept-head.log, footers-head.log), the shell bar (shellbar-head.log) and the diffs leave it as round 4 recorded it.",
+   "statusRound4": "fixed",
+   "evidenceRound4": "Fixed in the Desk's round 4: at 390 the Settings › Account sentence wraps and its info trigger now sits 2 px after 'as you.' (text ends at x 77, trigger at 79, line-icon display:block), and 2 px after the words at 1440 (account-info.log; probe-shots/x-desk-account-390.png). The four apps place the trigger the same way."
+  },
+  {
+   "id": "SX-34",
+   "severityRound0": null,
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": null,
+   "status": "partly fixed",
+   "severity": "major",
+   "apps": [
+    "editor",
+    "renderbrief",
+    "lab",
+    "booster"
+   ],
+   "evidence": "names.cjs at head and base, 1440 and 390: every rendered target=_blank link on every surface that shows Apps (Lab 6 pages + Edit stage + Handoffs' Editor commands + the Desk port set; RenderBrief /projects, /, /identity, /studio, Prompt pack, /settings, the palette; Editor home's 7 pages, the Workbench, review.html and the refusal page; the Desk's 13 stages), with every card that holds one opened, plus axe's label-content-name-mismatch on each state. Head 142 links: Lab 27/27, RenderBrief 26/26, Desk 40/40 start with their words and end ' (new tab)'; Editor 35/49 (the 14 failing links are SX-46). Base: Lab 5, RenderBrief 26, Editor 26, Desk 1 failing. The Booster row reads 'Open from the Lab: Channel Booster (new tab)' in RenderBrief (6 states) and the Editor (10 surfaces); the Lab's Booster row 'Open Channel Booster (new tab)' once the Desk port is saved; Lab 'Bring in a plan (new tab)', 'Open the Video Editor' -> 'Open the Video Editor (new tab)'; RenderBrief Settings 'Open Production Lab (new tab)', palette 'Production Lab, Other app (new tab)', four provider links '<label> (new tab)'; Editor Home 'Open review (new tab)', Settings 'Open the Lab (new tab)'; Desk 'Field guide (new tab)'. axe label-content-name-mismatch: 0 in the Lab (base: the rail Production item, serious, every page), RenderBrief and the Desk; the Editor's rail 'Drafts' fixed (base: serious on every page), but #cuts and #drafts fail (SX-46).",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "fixed",
+    "renderbrief": "fixed",
+    "editor": "partly fixed (open: SX-46)",
+    "booster": "fixed"
+   },
+   "evidenceRound4": "The Apps card's Channel Booster row: the Editor's link fails Label in Name (WCAG 2.5.3, Level A); RenderBrief's passes but says 'from the Lab' twice; the four apps say '(new tab)' two ways. Visible text stays 'Open from the Lab' in RenderBrief and the Editor (verbatim, apps-dump.log). Names today (names.log, the card opened on every surface that shows Apps): Editor home, Workbench and review.html: 'Open Channel Booster from the Production Lab (new tab)', which does not contain the visible words; axe's label-content-name-mismatch rule (run by name, it is experimental) rates it serious on all three surfaces at 1440 and 390 (lin.log). Source: editor-home/suite.mjs:257 and :272; review_page.py:187. RenderBrief (/projects, /, /identity, /studio, /settings): 'Open from the Lab: Channel…"
+  },
+  {
+   "id": "SX-35",
+   "severityRound0": null,
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": null,
+   "status": "fixed",
+   "severity": "minor",
+   "apps": [
+    "lab",
+    "editor",
+    "booster"
+   ],
+   "evidence": "sx.cjs ring, both themes, 1440 and 390: Lab pressed segment box-shadow inset 1px #F4F0E7, 10.31:1 on its fill #3A3832 and 15.34:1 on the track #1A1A17 (base: none, fill 1.49:1). Editor home, Workbench and review.html: dark #F5EEE3 12.09/16.29:1, light #1A1720 14.11/16.56:1 (base: none, 1.35/1.17:1). Desk unchanged 12.04/16.69 dark, 12.47/17.77 light. The 2 px focus ring sits 2 px outside it (shellbar walk: every theme stop passes).",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "fixed",
+    "renderbrief": "n/a (D3, no pair)",
+    "editor": "fixed",
+    "booster": "holds (reference)"
+   },
+   "evidenceRound4": "The theme pair's pressed segment: the Desk marks it with a 1 px ink ring (16.69/17.77:1); the Lab (1.49:1) and the Editor (1.35:1 dark, 1.17:1 light) mark it with a fill only. ring.log (each surface, both themes, 1440 and 390, the stored theme pressed): Lab, pressed fill #3A3832 on the track #1A1A17 = 1.49:1 in both themes (the pair sits on carbon chrome), no edge (styles.css:202). Editor home, Workbench and review.html: #2D2C2F on #121117 = 1.35:1 dark, #E9E5DF on #FBF7F0 = 1.17:1 light, no edge (index.html:192, workbench.css:332, review_page.py:340). Desk: fill 1.39/1.42:1 plus box-shadow inset 0 0 0 1px var(--ink): 16.69:1 (dark) and 17.77:1 (light) against the track, 12.04/12.47:1 against its fill (template.html:267-270, V4-07). RenderBrief has no pair (D3). Eve…"
+  },
+  {
+   "id": "SX-36",
+   "severityRound0": null,
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": null,
+   "status": "fixed",
+   "severity": "minor",
+   "apps": [
+    "renderbrief",
+    "editor",
+    "lab",
+    "booster"
+   ],
+   "evidence": "sx.cjs still at 1440 in all four (A: a trigger 180 px under a resting pointer, then a 180 px scroll; B: a keyboard rail press to Settings that puts 'About sign-in' under a resting pointer; C: density 2, approach in 0.25/0.5/0.8/1/3 px steps). Head: A no card in all four, opens after a 0.5 px move; B no card in all four, opens after a 0.5 px move; C opens at every step in all four. Base: RenderBrief opened 'About direct mappings' (A) and 'About sign-in' (B); the Editor 'About the draft time limit' (A) and 'About sign-in' (B); the Lab and the Desk opened nothing.",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds (reference)",
+    "renderbrief": "fixed",
+    "editor": "fixed",
+    "booster": "holds (reference)"
+   },
+   "evidenceRound4": "Hover cards and a still pointer: RenderBrief and the Editor open a card when a scroll or a route change brings a trigger under a resting pointer; the Lab and the Desk (10b829a) do not. still.log and still-route.log, the same tests in all four at 1440. A. The page scrolls 180 px under a resting pointer and brings an info trigger under it (Settings): Lab no card (opens after a 2 px move); RenderBrief opens 'About direct mappings'; Editor opens 'About the draft time limit'; Desk no card. B. A rail press from the keyboard (Settings) puts 'About sign-in' under a resting pointer: Lab no card; RenderBrief opens it; Editor opens it; Desk no card (from Videos). C. Density 2, a slow approach in 0.5, 0.8, 1 and 3 px steps: the Lab, RenderBrief and the Editor open at every step; the Des…"
+  },
+  {
+   "id": "SX-37",
+   "severityRound0": null,
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": null,
+   "status": "fixed",
+   "severity": "minor",
+   "apps": [
+    "renderbrief",
+    "editor",
+    "booster",
+    "lab"
+   ],
+   "evidence": "sx.cjs apps200, doubled text, card opened by a click, 1440x900/1024x768/768x1024/390x844 on Lab Home, RenderBrief /projects and /, Editor home, Workbench, review.html, refusal page, Desk: at head every card opens under Apps (RenderBrief top 60/60/60/116, Editor 64, Desk 67/78/78/137, Lab 62/62/62/106), inside the window, scrolling inside, no control past its edge, no command cut, no sideways scroll; at 100% every card opens 6 px under Apps as before. Base: RenderBrief, Editor, Desk card top 16 over the trigger; Editor Copy 52 to 90 px past the card (card scrolled 53 to 91 px sideways); RenderBrief 'channel-booster desk' ellipsized. Note: RenderBrief's command chip is now white-space normal (spec 2.3 says nowrap); per the critic's own proposal, no visible change at 100%.",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds (reference)",
+    "renderbrief": "fixed",
+    "editor": "fixed",
+    "booster": "fixed"
+   },
+   "evidenceRound4": "The Apps card at 200% text: the Lab (round 4, #30) opens it under Apps and scrolls inside; RenderBrief, the Editor and the Desk open it over their own trigger, the Editor cuts a Copy at the card's edge and RenderBrief cuts the Booster command to 'channel-booster…'. apps200.log (every font doubled, the suite's 200% method; card opened by a click): Lab card top 62 px under Apps at 1440, 1024 and 768 (106 at 390), in the window, scrolling inside, never over its trigger (303d9c4, 942d68a). RenderBrief, Editor and Desk: card top 16 px, over the Apps trigger, at 1440x900, 1024x768, 768x1024 and 390x844 (868/736/992/812 px tall, scrolling inside). The Editor's card also puts a Copy past its right edge at every width: 52 px at 1440, 1024 and 768 (1440: Copy 533 to 640, card 208 to 588) and 74 px at 390, where it ends at 448, past the window. RenderBrief's Booste…"
+  },
+  {
+   "id": "SX-38",
+   "severityRound0": null,
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": null,
+   "status": "fixed",
+   "severity": "minor",
+   "apps": [
+    "renderbrief"
+   ],
+   "evidence": "sx.cjs side200 (doubled text, fresh load) at 390 and 768: RenderBrief 0 px on /projects, /, /identity, /studio, /settings, /showcase (base: 45, 41, 77 at 390; Identity 236 at 768). Lab 6/6, Editor 9/9, Desk 13/13 pages 0 px at both widths (unchanged).",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds",
+    "renderbrief": "fixed",
+    "editor": "holds",
+    "booster": "holds"
+   },
+   "evidenceRound4": "At 200% text RenderBrief still scrolls sideways on four pages; the Lab, the Editor and the Desk now hold 0 px on every page. side200.log (each page freshly loaded, every font doubled), 390 and 768: RenderBrief Projects 45 px, Showcase 77 px and Settings 41 px at 390, Identity 236 px at 768; the Lab 0 of 6 pages, the Editor 0 of 9 (round-4 follow-up #24, b9c754d), the Desk 0 of 13, at both widths. What sat past the window's edge then: Showcase's header 'Studio' button (to x 467), Settings' build hash code chip (to 431), Identity's brand display lines (to 772); on Projects the phone rail's pills (the overflow's source wasn't isolated). RenderBrief's re-verifier recorded the same four as pre-existing (reverify/verify.m…"
+  },
+  {
+   "id": "SX-39",
+   "severityRound0": null,
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": null,
+   "status": "fixed",
+   "severity": "minor",
+   "apps": [
+    "renderbrief"
+   ],
+   "evidence": "sx.cjs rail200: at 768 and 1024 with doubled text RenderBrief's icon rail is 133 px and no label leaves its pill (base 94 px, scrolled 10 px sideways; Showcase 16.4, Projects (current) 7.7, Variants 4.9 px out). At 100% the rail stays 94 px (88 + 6) and 214 at 1440; main moves 39 px right at 200% only.",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds",
+    "renderbrief": "fixed",
+    "editor": "holds",
+    "booster": "holds"
+   },
+   "evidenceRound4": "At 200% text, RenderBrief's 88 px icon rail (761 to 1099 px) lets its labels spill out of their pills: the current item's ink outline crosses 'Projects' and 'Showcase' loses its first letter. rail200.log at 768 and 1024 with every font doubled: Projects 8 px past its pill on each side (the current pill's 1 px ink border runs through the word), Showcase 16 px (its 'S' cut at the rail's edge), Settings 6, Variants 5, Product story 4, Identity 2. At 1440 RenderBrief's labelled rail holds. The Lab's, the Editor's and the Desk's 208 px rails hold at 200% at every width (labels wrap; the Lab's production sub-line ellipsizes by design). Shots: pairs/rails-200text-1024-dark.png, work/r4/shots/rb-rail-768-z2-zoom.png. Spec 2.1 allows the icon rail at 761 to 1099; it says nothing about enlar…"
+  },
+  {
+   "id": "SX-40",
+   "severityRound0": null,
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": null,
+   "status": "fixed",
+   "severity": "polish",
+   "apps": [
+    "renderbrief",
+    "editor",
+    "lab",
+    "booster"
+   ],
+   "evidence": "sx.cjs head200: RenderBrief Projects and Settings at 1440 and 1024 with doubled text are one 71 px row with the storage chip on row 1 (base 121 px, two rows); 768 keeps 121. Editor at 390 with doubled text: theme pair ends 16 px from the edge (base: alone at the left, 16 to 90) and 'Folder:' shows whole (base: 43 of 212 px shown, 'F...'). Side effect: the Editor home's header takes a 4th row at 390/200% (209 px, base 167); the Workbench keeps 3 (167). Lab and Desk unchanged.",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds",
+    "renderbrief": "fixed",
+    "editor": "fixed (side effect noted)",
+    "booster": "holds"
+   },
+   "evidenceRound4": "Header at 200% text: every header holds (no overlap, nothing past the window), but they wrap four ways; RenderBrief takes two rows at 1440 with room to spare and the Editor at 390 strands its theme pair at the left and cuts its folder chip to 'F…'. head200.log, home pages, every font doubled. Height (rows) at 390 / 768 / 1024 / 1440: Lab 156 (3) / 124 (2) / 124 (2) / 80 (1); RenderBrief 171 (3) / 121 (2) / 121 (2) / 121 (2); Editor 167 (3) / 121 (2) / 121 (2) / 79 (1); Desk 274 (4) / 213 (3) / 155 (2) / 64 (1). Overlaps 0, controls past the window 0, wordmark cut 0, in every app at every width. RenderBrief at 1440 puts 'Saved in this browser' on a second row under Ctrl K although row 1 has about 650 px free (the others keep one row there). The Editor at 390 puts the theme pair alone at the left of row 2 and shows its folder chip as 'F…' …"
+  },
+  {
+   "id": "SX-41",
+   "severityRound0": null,
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": null,
+   "status": "fixed",
+   "severity": "polish",
+   "apps": [
+    "booster",
+    "renderbrief",
+    "editor",
+    "lab"
+   ],
+   "evidence": "sx.cjs measure (longest rendered line of each capped prose block, 1440 and 1024): Lab at most 84 characters (base 94 at 1024 on Handoffs); RenderBrief Studio directions 79 to 82 at 1440 (base 89 to 92); Desk at most 88 (base 99 on Settings and Publish at 1440). No new lone-word last line on any capped block at either width (diffed against base). Desk Settings 19 px taller at 1440 from the rewrap.",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "fixed (optional, taken)",
+    "renderbrief": "fixed",
+    "editor": "holds (reference)",
+    "booster": "fixed"
+   },
+   "evidenceRound4": "The prose measure no longer reads as one: the Desk caps IBM Plex Sans at 72ch and runs 100 characters a line where the Editor, in the same face, caps at 64ch and stops at 87; RenderBrief's 72ch Studio prose runs 93. measure.log and lines-check (longest rendered line of each wrapped prose block at 1440). Lab, Manrope, min(72ch,45em) (styles.css:97): at most 87 characters. RenderBrief, Manrope: page prose at 72ch (shell.css:108; 605 px) runs 89 to 93 in Studio ('Change only the opening hook: make the first image more immediately legible while preserving ' is 93), while its notices use 66ch (kit.css:96-100, '--notice-measure', written because 72ch in Manrope runs past 90). Editor, IBM Plex Sans, 64ch (538 px): at most 87, decide callouts 89. Desk, IBM Plex Sans, 72ch (template.html:171; 605 px): 100 characte…"
+  },
+  {
+   "id": "SX-42",
+   "severityRound0": null,
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": null,
+   "status": "fixed",
+   "severity": "polish",
+   "apps": [
+    "lab",
+    "editor",
+    "booster",
+    "renderbrief"
+   ],
+   "evidence": "sx.cjs copy (MutationObserver on every live region; Apps-card Copy twice; clipboard granted, clipboard rejected, storage blocked; 1440 and 390): head - Lab says 'Copied channel-booster desk.' in its role=status dock, Editor in #suite-status (home, refusal page), #status (Workbench), #play-status (review.html), Desk in #toast-live, RenderBrief in its notice as before; a repeat is said again; a rejected clipboard says 'Selected <cmd>, ready to copy.'; with storage blocked the Lab's storage alert and the Desk's data-loss lines stay shown with their words. Base: nothing said in the Lab, the Editor or the Desk.",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "fixed",
+    "renderbrief": "holds (reference)",
+    "editor": "fixed",
+    "booster": "fixed"
+   },
+   "evidenceRound4": "How a Copy is said: RenderBrief says it on the button and in the page's one status line, never over a refusal or warning; the Lab, the Editor and the Desk say it on the button only. None of the four can hide a showing warning with a Copy. copyguard.log (Apps card Copy, clipboard granted, MutationObserver on every live region; storage working and blocked). RenderBrief: the button word plus 'Copied npm run lab.' in the visible role=status line on Projects (and Settings), withheld while the line shows a refusal or warning (src/ui/hint/Hint.tsx:184-219, ProjectsPage.tsx:148, SettingsPage.tsx:82; reverify N-2, P-2). Lab (src/ui/hovercards.ts:189-194), Editor (editor-home/suite.mjs:219-228, review_page.py:596-599), Desk (template.html:1452-1459): 'Copied' or 'Selected' on the button for 1.6 s and 0 changes to any live region. With st…"
+  },
+  {
+   "id": "SX-43",
+   "severityRound0": null,
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": null,
+   "status": "accepted under ruling",
+   "severity": "polish",
+   "apps": [
+    "renderbrief",
+    "booster",
+    "lab",
+    "editor"
+   ],
+   "evidence": "sx.cjs narrow at 100% text: Lab 141 px at 320/340, 101 from 354; RenderBrief 141 at 320 to 354, 101 from 360; Desk 144 at 320 to 354, 107 from 360; Editor 103 everywhere; 0 px sideways. Identical at the bases. Accepted under the lead's SX-43 ruling.",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds (ruled)",
+    "renderbrief": "accepted under ruling",
+    "editor": "holds",
+    "booster": "accepted under ruling"
+   },
+   "evidenceRound4": "Under 360 px the Lab's ruled three-row header is not alone: RenderBrief and the Desk take three rows there too, unruled; the Editor keeps two. navfocus.log, home at 100% text: Lab 141 px, 3 rows at 320 and 340, 101 px from 354 (the round-4 ruling); RenderBrief 141 px, 3 rows at 320, 340 and 354, 101 from 360; Desk 144 px, 3 rows at 320 to 354, 107 from 360; Editor 103 px, 2 rows at every width from 320. No overlap and no sideways scroll anywhere. Spec 2.2 allows two rows and 112 px on a phone; decisions.md records the exception for the Lab only. All 390-and-wider phone checks hold (SX-11)."
+  },
+  {
+   "id": "SX-44",
+   "severityRound0": null,
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": null,
+   "status": "fixed",
+   "severity": "polish",
+   "apps": [
+    "booster",
+    "lab",
+    "renderbrief",
+    "editor"
+   ],
+   "evidence": "sx.cjs wordmark: the Desk's wordmark is <h1><button class=brand-home>Channel Booster</button></h1>, named 'Channel Booster', 32 px tall, the first Tab stop after the skip link, 2 px solid ring (17.65:1 dark); a press opens Today with focus on Today's h2 at scrollY 0. Base: plain h1. Lab, RenderBrief and the Editor unchanged (links home).",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds",
+    "renderbrief": "holds",
+    "editor": "holds",
+    "booster": "fixed"
+   },
+   "evidenceRound4": "Since round 4 the wordmark leads home in three apps (the Editor joined the Lab and RenderBrief); the Desk's is plain text. Lab App.tsx:320 (<h1><a href=\"#/home\">Production Lab</a></h1>); RenderBrief OperatorShell.tsx:153 (RouteLink to /projects); Editor home index.html:816 (<a class=\"brand\" href=\"#home\">, round 4, 6f6ba61 'Lead home from the Editor home's wordmark, as on every editor page'), the Workbench (workbench.html:17-18, to /) and review.html (review_page.py:674, Drafts in a new tab); the Desk template.html:1301 (<div class=\"brand\">…<h1>Channel Booster</h1></div>, no control). The probe's header row now lists 'Video Editor' as a control (round 3 did not)."
+  },
+  {
+   "id": "SX-45",
+   "severityRound0": null,
+   "severityRound1": null,
+   "severityRound2": null,
+   "severityRound3": null,
+   "statusRound3": null,
+   "status": "fixed",
+   "severity": "polish",
+   "apps": [
+    "booster",
+    "renderbrief",
+    "lab",
+    "editor"
+   ],
+   "evidence": "sx.cjs railfocus from 1,123 to 1,200 px down Settings, mouse and keyboard, 1440 and 390: RenderBrief focuses the new page's h1 ('Your projects', 'The Everyday Carry'), title on screen, next Tab into the page (base: main#main-content). Desk focuses the stage h2 ('Review', 'Idea bank') with V4-08's scroll position kept (36 px at 1440, as base), next Tab into the page (base: focus stayed on the rail button, next Tab 'Videos' in the rail). Lab and Editor unchanged (h2).",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds",
+    "renderbrief": "fixed",
+    "editor": "holds",
+    "booster": "fixed"
+   },
+   "evidenceRound4": "Focus after a rail press differs: the Lab and the Editor focus the new page's title, RenderBrief its main region, the Desk keeps it on the pressed rail button (pre-existing; first recorded). navfocus.log, from 1,123 to 1,500 px down Settings, a rail press by mouse and by keyboard at 1440 and 390: Lab and Editor open the page at the top and focus its title (h2#library-title, h2#handoffs-title, h2#h-cuts, h2#h-drafts); RenderBrief opens at the top and focuses main#main-content (Showcase; Studio's section items scroll to their section and focus it); the Desk opens where the rail sticks (its V4-08) and keeps focus on the pressed rail button. Every new page's title is on screen in all four."
+  },
+  {
+   "id": "SX-46",
+   "status": "new",
+   "severity": "major",
+   "apps": [
+    "editor"
+   ],
+   "evidence": "names-head-1440.log, names-head-390.log (and the same at base 489a936, names-base-*.log): #cuts 'Open in Studio' named 'Open <cut title> in Studio (new tab)' (e.g. 'Open Garnet + Uncle Bob + Forge 50 in Studio (new tab)'), starts false, contains false; #drafts 'Open review' named 'Open the review of <draft> (new tab)', starts false, contains false; axe label-content-name-mismatch rates both serious on #cuts and #drafts at 1440 and 390 (the only Label-in-Name failures left in the suite). #home's recent-draft link shows 'Northline coast teaser' and is named 'Open the review of Northline coast te"
+  },
+  {
+   "id": "SX-47",
+   "status": "new (pre-existing at the bases)",
+   "severity": "minor",
+   "apps": [
+    "booster",
+    "lab"
+   ],
+   "evidence": "shellbar-head.log walk, confirmed by ringdetail.cjs after 400 to 1500 ms, with phone emulation too: Desk 390x844, 100% text, Tab to 'Plan' (322.7 to 380.5 in a rail ending at 378), 'Videos' (327.2 to 399.7, past the 390 window) and 'Settings' (309.4 to 390.6): the pill's right end and its ring are cut (work/ring-desk-crops.png). Lab 390x844, doubled text: 'Library' 319 to 438 with the scroller at scrollLeft 0, 'Editor outputs' 276 to 495: half the pill and its ring past the window. Desk 1440x900, doubled text: the header controls sit at y 0.5 to 1.6 in a 64 px header with no block padding, so "
+  },
+  {
+   "id": "SX-48",
+   "status": "new (at the head)",
+   "severity": "polish",
+   "apps": [
+    "renderbrief"
+   ],
+   "evidence": "shellbar-head.log and ringdetail-head.log: Tab to 'Product story' leaves it at 672.2 to 767.8 in a rail scroller 71 to 768, so the 2 px ring at 2 px offset is cut at the window's bottom (work/ring-rb-lab.png, left); at base f0a6fd8 it sat at 582 to 678 with the ring whole. The SX-39 rail (labels wrapping in 133 px) and the SX-40 one-row header make the rail's list longer than the window, and the rail scroller's own 10 px padding isn't honoured by the focus scroll."
+  },
+  {
+   "id": "SX-49",
+   "status": "new (pre-existing at the bases)",
+   "severity": "minor",
+   "apps": [
+    "lab",
+    "editor",
+    "booster",
+    "renderbrief"
+   ],
+   "evidence": "tips200.cjs (every visible tooltip trigger focused, doubled text, 1440 and 390), identical at head and base: Lab Settings (hc-_r_13_: 492 px of content in 418); Editor Settings (564 in 418) and review.html 'About' (hc-about: 672 in 418; also in shellbar-head.log); Desk Today (hc-58: 561 in 418) and Settings (hc-12: 582 in 418). axe's scrollable-region-focusable fails each with the card open. RenderBrief's sampled tooltips (Projects, Settings, Studio: 32) never overflow. A screen reader still gets the words through aria-describedby; a sighted keyboard user at 200% text loses the overflow. Not i"
+  },
+  {
+   "id": "SX-50",
+   "status": "new",
+   "severity": "polish",
+   "apps": [
+    "booster",
+    "renderbrief",
+    "editor"
+   ],
+   "evidence": "names-head-1440.log rel column. The Desk's Field guide (template.html:1953) is the only off-machine link among them (claude.ai); no referrer can leave in practice: desk-server sends Referrer-Policy: no-referrer (src/desk-server.ts:353, :557) and a file:// page sends none. The others go to 127.0.0.1 apps or the Editor's own review pages."
+  }
+ ],
+ "findings": [
+  {
+   "id": "SX-04",
+   "severity": "polish",
+   "status": "remaining",
+   "ruling": "accepted difference (decisions.md, Editor ruling 3)",
+   "apps": [
+    "editor"
+   ],
+   "owner": "editor",
+   "dimension": "components",
+   "title": "The Editor's Copy is 66 px where the other three are 54 to 56; accepted as the Editor's rule (review.html now 66 too)",
+   "evidence": "Unchanged: Editor Copy 66/66 on home, Workbench and review.html at 93ba2ca (copywidth-head.log). Ruled (decisions.md, Editor ruling 3).",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/pairs/apps-card-1440-dark.png",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/pairs/apps-card-390-dark.png",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/copy-width.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/startline.log"
+   ],
+   "suggestedFix": "None this round (ruling 3)."
+  },
+  {
+   "id": "SX-34",
+   "severity": "major",
+   "apps": [
+    "editor",
+    "renderbrief",
+    "lab",
+    "booster"
+   ],
+   "owner": "editor (the failure); renderbrief (the wording, after a ruling)",
+   "dimension": "accessibility, components",
+   "title": "The Apps card's Channel Booster row: the Editor's link fails Label in Name (WCAG 2.5.3, Level A); RenderBrief's passes but says 'from the Lab' twice; the four apps say '(new tab)' two ways",
+   "evidence": "names.cjs at head and base, 1440 and 390: every rendered target=_blank link on every surface that shows Apps (Lab 6 pages + Edit stage + Handoffs' Editor commands + the Desk port set; RenderBrief /projects, /, /identity, /studio, Prompt pack, /settings, the palette; Editor home's 7 pages, the Workbench, review.html and the refusal page; the Desk's 13 stages), with every card that holds one opened, plus axe's label-content-name-mismatch on each state. Head 142 links: Lab 27/27, RenderBrief 26/26, Desk 40/40 start with their words and end ' (new tab)'; Editor 35/49 (the 14 failing links are SX-46). Base: Lab 5, RenderBrief 26, Editor 26, Desk 1 failing. The Booster row reads 'Open from the Lab: Channel Booster (new tab)' in RenderBrief (6 states) and the Editor (10 surfaces); the Lab's Booster row 'Open Channel Booster (new tab)' once the Desk port is saved; Lab 'Bring in a plan (new tab)', 'Open the Video Editor' -> 'Open the Video Editor (new tab)'; RenderBrief Settings 'Open Production Lab (new tab)', palette 'Production Lab, Other app (new tab)', four provider links '<label> (new tab)'; Editor Home 'Open review (new tab)', Settings 'Open the Lab (new tab)'; Desk 'Field guide (new tab)'. axe label-content-name-mismatch: 0 in the Lab (base: the rail Production item, serious, every page), RenderBrief and the Desk; the Editor's rail 'Drafts' fixed (base: serious on every page), but #cuts and #drafts fail (SX-46).",
+   "measurements": {
+    "editor": "name 'Open Channel Booster from the Production Lab (new tab)' vs visible 'Open from the Lab': starts false, contains false; axe serious x1 on home, Workbench, review.html at 1440 and 390",
+    "renderbrief": "starts true, contains true; axe 0",
+    "lab": "Open rows only; axe 0 on the card",
+    "booster": "Open rows only; axe 0"
+   },
+   "pins": "Editor: none pins the Booster row's name (editor-home.spec.mjs:1108 pins the visible words only); review-page.spec.mjs:484 pins 'Open Production Lab (new tab)'. RenderBrief: tests/ui/label-in-name.test.tsx:109 and :126, app-shell.test.tsx:104 and :108, settings-page.test.tsx:96, e2e/shell.spec.ts:243, e2e/visual-bar.spec.ts:429. Lab: settings.spec.ts:104-124, front-door.spec.ts:24-26 and :449-450. Desk: dashboard.test.ts:1701.",
+   "proposal": {
+    "suite": "One name per row, words first, one phrase: 'Open Production Lab (new tab)', 'Open RenderBrief (new tab)', 'Open Video Editor (new tab)', 'Open Channel Booster (new tab)' (the Lab's row once it has the Desk's port); where the row opens the Lab for the Desk (RenderBrief, the Editor): 'Open from the Lab: Channel Booster (new tab)'. Every target=_blank link's name ends ' (new tab)'.",
+    "editor": "Now (it clears the major): editor-home/suite.mjs:272 names an 'Open from the Lab' link `${go.link}: ${app.name} (new tab)`, i.e. 'Open from the Lab: Channel Booster (new tab)'; review_page.py:187 the same string. No pin moves. Add a check that every Apps link's name starts with its visible words on home, the Workbench and review.html, and run axe's label-content-name-mismatch in the e2e as RenderBrief does (tests/e2e/product.spec.ts:238). Name Home's 'Open review' and the card's 'Open the Lab' with ' (new tab)'.",
+    "renderbrief": "After a ruling: AppsSwitcher.tsx:16-18 to the suite names; SettingsPage.tsx:151 and App.tsx:345 '(opens in a new tab)' to '(new tab)'; name the four provider documentation links with ' (new tab)'; rewrite the named pins above in the same commit.",
+    "lab": "Apps card unchanged. Name 'Bring in a plan' with ' (new tab)'.",
+    "booster": "Apps card unchanged. Name 'Field guide' with ' (new tab)'."
+   },
+   "reference": "lab and booster for the Open rows and the phrase; renderbrief's words-first structure for the Booster row, without the repeat",
+   "referenceWhy": "Three of the four apps already say '(new tab)', so the fewest tested names move; RenderBrief's structure is the one that starts with the visible words (2.5.3), and dropping its second 'from the Production Lab' keeps the destination in the name once.",
+   "leadDecision": "Confirm the severity (it holds the suite's verdict), and rule on the one naming scheme: RenderBrief's names are tested, so moving them to '(new tab)' needs an exception like the round-4 RenderBrief rename ruling. The Editor's fix needs no ruling.",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/pairs/apps-card-1440-dark.png",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/names.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/lin.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/apps-dump.log"
+   ],
+   "status": "partly fixed",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "fixed",
+    "renderbrief": "fixed",
+    "editor": "partly fixed (open: SX-46)",
+    "booster": "fixed"
+   },
+   "evidenceRound4": "Visible text stays 'Open from the Lab' in RenderBrief and the Editor (verbatim, apps-dump.log). Names today (names.log, the card opened on every surface that shows Apps): Editor home, Workbench and review.html: 'Open Channel Booster from the Production Lab (new tab)', which does not contain the visible words; axe's label-content-name-mismatch rule (run by name, it is experimental) rates it serious on all three surfaces at 1440 and 390 (lin.log). Source: editor-home/suite.mjs:257 and :272; review_page.py:187. RenderBrief (/projects, /, /identity, /studio, /settings): 'Open from the Lab: Channel Booster from the Production Lab (opens in a new tab)': starts with the visible words (passes; axe clean), but says 'from the Lab' twice (src/ui/shell/AppsSwitcher.tsx:17). The other rows: the Lab, the Editor and the Desk name every Open 'Open <App> (new tab)' (Lab AppsSwitcher.tsx:15; Editor suite.mjs:272, review_page.py:186-188; Desk template.html:1306-1309); RenderBrief says 'Open <App> (opens in a new tab)' (AppsSwitcher.tsx:16, 18), as do its Settings Lab link (SettingsPage.tsx:151) and its palette's external rows (App.tsx:345). The Lab has no 'Open from the Lab' row: its Booster row is 'Set the Desk port' until a port is saved, then 'Open Channel Booster (new tab)' (settings.spec.ts:104). Other new-tab links that don't say so at all: the Lab's 'Bring in a plan' (a card), RenderBrief's four provider documentation links (cards), the Editor's Home 'Open review' and 'Open the Lab' (card), the Desk's 'Field guide'. Severity: RenderBrief's round-4 scoring held exactly this name (then 'Open Channel Booster from the Production Lab (opens in a new tab)') as the open major V4-01 that failed its 'Hover cards and Apps' surface (w32/renderbrief/round4/scores.json; fix-plan.md:157 row 9 and :318 'Tell the cross-suite critic'). The Editor carries the same failure on three surfaces, so it is a major on the rounds' scale."
+  },
+  {
+   "id": "SX-35",
+   "severity": "minor",
+   "apps": [
+    "lab",
+    "editor",
+    "booster"
+   ],
+   "owner": "lab, editor",
+   "dimension": "colour and contrast, components",
+   "title": "The theme pair's pressed segment: the Desk marks it with a 1 px ink ring (16.69/17.77:1); the Lab (1.49:1) and the Editor (1.35:1 dark, 1.17:1 light) mark it with a fill only",
+   "evidence": "sx.cjs ring, both themes, 1440 and 390: Lab pressed segment box-shadow inset 1px #F4F0E7, 10.31:1 on its fill #3A3832 and 15.34:1 on the track #1A1A17 (base: none, fill 1.49:1). Editor home, Workbench and review.html: dark #F5EEE3 12.09/16.29:1, light #1A1720 14.11/16.56:1 (base: none, 1.35/1.17:1). Desk unchanged 12.04/16.69 dark, 12.47/17.77 light. The 2 px focus ring sits 2 px outside it (shellbar walk: every theme stop passes).",
+   "proposal": {
+    "lab": "styles.css:202: .theme button[aria-pressed=true]{...;box-shadow:inset 0 0 0 1px var(--chrome-ink)} (the pair is on carbon chrome in both themes).",
+    "editor": "index.html:192 and workbench.css:332 (the shared block, kept identical) and review_page.py:340: add box-shadow: inset 0 0 0 1px var(--ink) to .theme button[aria-pressed=\"true\"]. Re-check the 2 px focus ring stays apart (it sits 2 px outside).",
+    "booster": "None.",
+    "renderbrief": "None (D3).",
+    "suite": "Amend spec 2.5: 'The pressed segment is --fill-selected with --ink text and a 1 px inset --ink ring'."
+   },
+   "reference": "booster",
+   "referenceWhy": "It applies the suite's own selected-state rule (the rail's 1 px ink border, the checked option pill's ink border) to the pair, measured at 16.69 and 17.77:1.",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/pairs/theme-pair-pressed-1440.png",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/pairs/headers-1440-dark.png",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/pairs/headers-1440-light.png",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/pairs/headers-390-dark.png",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/ring.log"
+   ],
+   "status": "fixed",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "fixed",
+    "renderbrief": "n/a (D3, no pair)",
+    "editor": "fixed",
+    "booster": "holds (reference)"
+   },
+   "evidenceRound4": "ring.log (each surface, both themes, 1440 and 390, the stored theme pressed): Lab, pressed fill #3A3832 on the track #1A1A17 = 1.49:1 in both themes (the pair sits on carbon chrome), no edge (styles.css:202). Editor home, Workbench and review.html: #2D2C2F on #121117 = 1.35:1 dark, #E9E5DF on #FBF7F0 = 1.17:1 light, no edge (index.html:192, workbench.css:332, review_page.py:340). Desk: fill 1.39/1.42:1 plus box-shadow inset 0 0 0 1px var(--ink): 16.69:1 (dark) and 17.77:1 (light) against the track, 12.04/12.47:1 against its fill (template.html:267-270, V4-07). RenderBrief has no pair (D3). Every other selected state in the suite already carries a 1 px ink edge: the rail's current item (2.12; 15.35 to 17.65:1), a checked option pill (2.8; opt-focus.log), RenderBrief's pressed Projects filters (projects.css:28, border-color var(--ink)). The pressed segment's text also changes (muted to ink), but the state's own mark is under the 3:1 the suite applied to the rail and the option pills. The Desk graded this exact gap minor (round 4 V4-07, B4-07)."
+  },
+  {
+   "id": "SX-36",
+   "severity": "minor",
+   "apps": [
+    "renderbrief",
+    "editor",
+    "lab",
+    "booster"
+   ],
+   "owner": "renderbrief, editor",
+   "dimension": "motion and feedback, components",
+   "title": "Hover cards and a still pointer: RenderBrief and the Editor open a card when a scroll or a route change brings a trigger under a resting pointer; the Lab and the Desk (10b829a) do not",
+   "evidence": "sx.cjs still at 1440 in all four (A: a trigger 180 px under a resting pointer, then a 180 px scroll; B: a keyboard rail press to Settings that puts 'About sign-in' under a resting pointer; C: density 2, approach in 0.25/0.5/0.8/1/3 px steps). Head: A no card in all four, opens after a 0.5 px move; B no card in all four, opens after a 0.5 px move; C opens at every step in all four. Base: RenderBrief opened 'About direct mappings' (A) and 'About sign-in' (B); the Editor 'About the draft time limit' (A) and 'About sign-in' (B); the Lab and the Desk opened nothing.",
+   "proposal": {
+    "renderbrief": "HintProvider.tsx: start the open delay on pointermove over a trigger (once per trigger, as the Lab's `arming`), keep pointerover only to cancel a pending close over the open card. Add a browser test for A and B, and C at deviceScaleFactor 2.",
+    "editor": "suite.mjs:201-205 and the inline copy in review_page.py:546: the same change; the same tests.",
+    "lab": "None (reference).",
+    "booster": "None at the judged head beyond the fixer's N-1; its exact-position rule (0da912b) or the Lab's pointermove rule both pass A, B and C.",
+    "suite": "Record the rule in ui-conventions §3 / spec 2.6: 'a card opens after 120 ms of the pointer moving on its trigger; the page moving under a still pointer opens nothing'."
+   },
+   "reference": "lab",
+   "referenceWhy": "Opening on a real pointer move passes all three tests without keeping pointer coordinates, so it has neither the still-pointer opening nor the sub-pixel miss.",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/still.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/still-route.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/still.json"
+   ],
+   "status": "fixed",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds (reference)",
+    "renderbrief": "fixed",
+    "editor": "fixed",
+    "booster": "holds (reference)"
+   },
+   "evidenceRound4": "still.log and still-route.log, the same tests in all four at 1440. A. The page scrolls 180 px under a resting pointer and brings an info trigger under it (Settings): Lab no card (opens after a 2 px move); RenderBrief opens 'About direct mappings'; Editor opens 'About the draft time limit'; Desk no card. B. A rail press from the keyboard (Settings) puts 'About sign-in' under a resting pointer: Lab no card; RenderBrief opens it; Editor opens it; Desk no card (from Videos). C. Density 2, a slow approach in 0.5, 0.8, 1 and 3 px steps: the Lab, RenderBrief and the Editor open at every step; the Desk at 10b829a opens only at 1 and 3 px (its N-1, the closing fixer's item; landed on the branch as 0da912b, not judged here, not counted). Why: the Lab starts the 120 ms open on pointermove over a trigger (src/ui/hovercards.ts:171-175) and uses pointerover only to keep an open card; RenderBrief (src/ui/hint/HintProvider.tsx:57-64) and the Editor (editor-home/suite.mjs:201-205; review_page.py:546) start it on pointerover, which the browser also sends when the page moves under a still pointer; the Desk (template.html:1421-1437) ignores a pointerover that arrives without a move."
+  },
+  {
+   "id": "SX-37",
+   "severity": "minor",
+   "apps": [
+    "renderbrief",
+    "editor",
+    "booster",
+    "lab"
+   ],
+   "owner": "renderbrief, editor, booster",
+   "dimension": "responsive and touch, components",
+   "title": "The Apps card at 200% text: the Lab (round 4, #30) opens it under Apps and scrolls inside; RenderBrief, the Editor and the Desk open it over their own trigger, the Editor cuts a Copy at the card's edge and RenderBrief cuts the Booster command to 'channel-booster…'",
+   "evidence": "sx.cjs apps200, doubled text, card opened by a click, 1440x900/1024x768/768x1024/390x844 on Lab Home, RenderBrief /projects and /, Editor home, Workbench, review.html, refusal page, Desk: at head every card opens under Apps (RenderBrief top 60/60/60/116, Editor 64, Desk 67/78/78/137, Lab 62/62/62/106), inside the window, scrolling inside, no control past its edge, no command cut, no sideways scroll; at 100% every card opens 6 px under Apps as before. Base: RenderBrief, Editor, Desk card top 16 over the trigger; Editor Copy 52 to 90 px past the card (card scrolled 53 to 91 px sideways); RenderBrief 'channel-booster desk' ellipsized. Note: RenderBrief's command chip is now white-space normal (spec 2.3 says nowrap); per the critic's own proposal, no visible change at 100%.",
+   "proposal": {
+    "renderbrief": "src/ui/hint/place.ts placeCard: a header group card that would cover its trigger opens on the roomier side (under it), as tall as that room, scrolling inside with its fade; in the Apps card let the command chip wrap (no ellipsis) and Copy go under it when they can't share the width (suite 2.3: they wrap as one unit).",
+    "editor": "editor-home/suite.mjs place() (from :171) and review_page.py place() (:538): the same placement; let Copy go under its chip instead of past the card.",
+    "booster": "template.html place() (from :1381): the same placement.",
+    "lab": "None (reference)."
+   },
+   "reference": "lab",
+   "referenceWhy": "Its #30 rule (a card that would cover its trigger opens under it, as tall as the room there, and Copy goes under its chip) keeps the trigger visible and every control inside the card at every width, with no change at 100% text.",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/pairs/apps-card-200text-1024-dark.png",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/apps200.log"
+   ],
+   "status": "fixed",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds (reference)",
+    "renderbrief": "fixed",
+    "editor": "fixed",
+    "booster": "fixed"
+   },
+   "evidenceRound4": "apps200.log (every font doubled, the suite's 200% method; card opened by a click): Lab card top 62 px under Apps at 1440, 1024 and 768 (106 at 390), in the window, scrolling inside, never over its trigger (303d9c4, 942d68a). RenderBrief, Editor and Desk: card top 16 px, over the Apps trigger, at 1440x900, 1024x768, 768x1024 and 390x844 (868/736/992/812 px tall, scrolling inside). The Editor's card also puts a Copy past its right edge at every width: 52 px at 1440, 1024 and 768 (1440: Copy 533 to 640, card 208 to 588) and 74 px at 390, where it ends at 448, past the window. RenderBrief's Booster row shows its nowrap command chip as 'channel-booster…'. At 100% text all four open under the trigger. This is the Lab's P3 (graded minor by its closing verifier), fixed there and not in the other three."
+  },
+  {
+   "id": "SX-38",
+   "severity": "minor",
+   "apps": [
+    "renderbrief"
+   ],
+   "owner": "renderbrief",
+   "dimension": "responsive and touch",
+   "title": "At 200% text RenderBrief still scrolls sideways on four pages; the Lab, the Editor and the Desk now hold 0 px on every page",
+   "evidence": "sx.cjs side200 (doubled text, fresh load) at 390 and 768: RenderBrief 0 px on /projects, /, /identity, /studio, /settings, /showcase (base: 45, 41, 77 at 390; Identity 236 at 768). Lab 6/6, Editor 9/9, Desk 13/13 pages 0 px at both widths (unchanged).",
+   "proposal": {
+    "renderbrief": "Take the Editor's one rule: buttons, pills and code chips wrap inside their column (overflow-wrap:anywhere on the build hash chip; the Showcase's header button shrinks to its icon or wraps under 30em; the phone rail's pills stay inside their scroller at enlarged text; the Identity display lines wrap inside the frame, D5 keeping their look). Add a browser test: every route at 390 and 768 with doubled text has scrollWidth = clientWidth.",
+    "lab": "None.",
+    "editor": "None.",
+    "booster": "None."
+   },
+   "reference": "editor",
+   "referenceWhy": "Its #24 fixed the same family with one rule and a test, so the suite now holds 0 px everywhere except RenderBrief.",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/side200.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/side200.json"
+   ],
+   "status": "fixed",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds",
+    "renderbrief": "fixed",
+    "editor": "holds",
+    "booster": "holds"
+   },
+   "evidenceRound4": "side200.log (each page freshly loaded, every font doubled), 390 and 768: RenderBrief Projects 45 px, Showcase 77 px and Settings 41 px at 390, Identity 236 px at 768; the Lab 0 of 6 pages, the Editor 0 of 9 (round-4 follow-up #24, b9c754d), the Desk 0 of 13, at both widths. What sat past the window's edge then: Showcase's header 'Studio' button (to x 467), Settings' build hash code chip (to 431), Identity's brand display lines (to 772); on Projects the phone rail's pills (the overflow's source wasn't isolated). RenderBrief's re-verifier recorded the same four as pre-existing (reverify/verify.md §6); round 4 fixed the same class in the Lab (V4-06, V4-07) and the Editor (#24). At 100% text nothing scrolls sideways (68 captures)."
+  },
+  {
+   "id": "SX-39",
+   "severity": "minor",
+   "apps": [
+    "renderbrief"
+   ],
+   "owner": "renderbrief",
+   "dimension": "responsive and touch, components",
+   "title": "At 200% text, RenderBrief's 88 px icon rail (761 to 1099 px) lets its labels spill out of their pills: the current item's ink outline crosses 'Projects' and 'Showcase' loses its first letter",
+   "evidence": "sx.cjs rail200: at 768 and 1024 with doubled text RenderBrief's icon rail is 133 px and no label leaves its pill (base 94 px, scrolled 10 px sideways; Showcase 16.4, Projects (current) 7.7, Variants 4.9 px out). At 100% the rail stays 94 px (88 + 6) and 214 at 1440; main moves 39 px right at 200% only.",
+   "proposal": {
+    "renderbrief": "src/ui/shell/shell.css, the 761-1099 rail block: size the narrow rail in em (for example width: max(88px, 6.5em), the pills following), or let a label wrap inside its pill with the pill growing, so doubled text widens the rail instead of spilling. Test: at 768 and 1024 with doubled text every rail label sits inside its pill.",
+    "lab": "None.",
+    "editor": "None.",
+    "booster": "None."
+   },
+   "reference": "lab",
+   "referenceWhy": "Its round-4 header became an em-sized container that wraps by content, the pattern that makes a narrow column grow with the text.",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/pairs/rails-200text-1024-dark.png",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/rail200.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/shots/rb-rail-768-z2-zoom.png"
+   ],
+   "status": "fixed",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds",
+    "renderbrief": "fixed",
+    "editor": "holds",
+    "booster": "holds"
+   },
+   "evidenceRound4": "rail200.log at 768 and 1024 with every font doubled: Projects 8 px past its pill on each side (the current pill's 1 px ink border runs through the word), Showcase 16 px (its 'S' cut at the rail's edge), Settings 6, Variants 5, Product story 4, Identity 2. At 1440 RenderBrief's labelled rail holds. The Lab's, the Editor's and the Desk's 208 px rails hold at 200% at every width (labels wrap; the Lab's production sub-line ellipsizes by design). Shots: pairs/rails-200text-1024-dark.png, work/r4/shots/rb-rail-768-z2-zoom.png. Spec 2.1 allows the icon rail at 761 to 1099; it says nothing about enlarged text."
+  },
+  {
+   "id": "SX-40",
+   "severity": "polish",
+   "apps": [
+    "renderbrief",
+    "editor",
+    "lab",
+    "booster"
+   ],
+   "owner": "renderbrief, editor",
+   "dimension": "layout, responsive",
+   "title": "Header at 200% text: every header holds (no overlap, nothing past the window), but they wrap four ways; RenderBrief takes two rows at 1440 with room to spare and the Editor at 390 strands its theme pair at the left and cuts its folder chip to 'F…'",
+   "evidence": "sx.cjs head200: RenderBrief Projects and Settings at 1440 and 1024 with doubled text are one 71 px row with the storage chip on row 1 (base 121 px, two rows); 768 keeps 121. Editor at 390 with doubled text: theme pair ends 16 px from the edge (base: alone at the left, 16 to 90) and 'Folder:' shows whole (base: 43 of 212 px shown, 'F...'). Side effect: the Editor home's header takes a 4th row at 390/200% (209 px, base 167); the Workbench keeps 3 (167). Lab and Desk unchanged.",
+   "proposal": {
+    "suite": "One wrapped-header rule, from spec 2.2's phone rows, for any width where the header wraps: row 1 the mark, wordmark and Apps, with the theme pair (RenderBrief: Ctrl K) at its right end; row 2 the chips from the left and the app control at the right.",
+    "renderbrief": "Keep the storage chip on row 1 while it fits (wrap by content, as the Lab's em container), so 1440 at 200% stays one row.",
+    "editor": "At 390 with enlarged text keep the theme pair at the right end of its row, and shrink the folder chip's name, not its label ('Folder: liv…').",
+    "lab": "None required.",
+    "booster": "None required."
+   },
+   "reference": "booster",
+   "referenceWhy": "At 1024 its wrapped header already follows the phone rule (pair on row 1's right, chips left and AI mode right on row 2).",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/pairs/headers-200text-390-dark.png",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/pairs/headers-200text-768-dark.png",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/pairs/headers-200text-1024-dark.png",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/pairs/headers-200text-1440-dark.png",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/head200.log"
+   ],
+   "status": "fixed",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds",
+    "renderbrief": "fixed",
+    "editor": "fixed (side effect noted)",
+    "booster": "holds"
+   },
+   "evidenceRound4": "head200.log, home pages, every font doubled. Height (rows) at 390 / 768 / 1024 / 1440: Lab 156 (3) / 124 (2) / 124 (2) / 80 (1); RenderBrief 171 (3) / 121 (2) / 121 (2) / 121 (2); Editor 167 (3) / 121 (2) / 121 (2) / 79 (1); Desk 274 (4) / 213 (3) / 155 (2) / 64 (1). Overlaps 0, controls past the window 0, wordmark cut 0, in every app at every width. RenderBrief at 1440 puts 'Saved in this browser' on a second row under Ctrl K although row 1 has about 650 px free (the others keep one row there). The Editor at 390 puts the theme pair alone at the left of row 2 and shows its folder chip as 'F…' beside the full '5 cuts missing media' (its A4-05, polish, was the same chip at 1024 and is fixed there). Where the pair goes differs: row 2's right end with the chips (Lab 768/1024), row 1's right end (Editor 768/1024, Desk 1024), alone on row 2 (Desk 768). Sticky headers differ too (pre-existing): RenderBrief's stays stuck at every width (171 px at 390 with doubled text), the Lab's from 761 px; the Editor's and the Desk's scroll away. No focus was obscured in the shell walk (shellbar.log)."
+  },
+  {
+   "id": "SX-41",
+   "severity": "polish",
+   "apps": [
+    "booster",
+    "renderbrief",
+    "editor",
+    "lab"
+   ],
+   "owner": "booster, renderbrief",
+   "dimension": "typography",
+   "title": "The prose measure no longer reads as one: the Desk caps IBM Plex Sans at 72ch and runs 100 characters a line where the Editor, in the same face, caps at 64ch and stops at 87; RenderBrief's 72ch Studio prose runs 93",
+   "evidence": "sx.cjs measure (longest rendered line of each capped prose block, 1440 and 1024): Lab at most 84 characters (base 94 at 1024 on Handoffs); RenderBrief Studio directions 79 to 82 at 1440 (base 89 to 92); Desk at most 88 (base 99 on Settings and Publish at 1440). No new lone-word last line on any capped block at either width (diffed against base). Desk Settings 19 px taller at 1440 from the rewrap.",
+   "proposal": {
+    "suite": "State the measure in characters: prose runs at most 90 characters a line; that is 64ch in IBM Plex Sans (Editor, Desk) and 66ch in Manrope (Lab, RenderBrief). Amend spec 1d's '72ch'.",
+    "booster": "template.html:171 72ch to 64ch; :330 and :333 68ch to 64ch.",
+    "renderbrief": "shell.css:108 and Studio's variant prose 72ch to var(--notice-measure) (66ch).",
+    "lab": "Optional: styles.css:97 min(72ch,45em) to min(66ch,45em) (its lines already stop at 87).",
+    "editor": "None."
+   },
+   "reference": "editor",
+   "referenceWhy": "It measured its face's ch and holds every body line at or under 90 characters under a test; the Desk shares its face.",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/measure.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/measure.json"
+   ],
+   "status": "fixed",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "fixed (optional, taken)",
+    "renderbrief": "fixed",
+    "editor": "holds (reference)",
+    "booster": "fixed"
+   },
+   "evidenceRound4": "measure.log and lines-check (longest rendered line of each wrapped prose block at 1440). Lab, Manrope, min(72ch,45em) (styles.css:97): at most 87 characters. RenderBrief, Manrope: page prose at 72ch (shell.css:108; 605 px) runs 89 to 93 in Studio ('Change only the opening hook: make the first image more immediately legible while preserving ' is 93), while its notices use 66ch (kit.css:96-100, '--notice-measure', written because 72ch in Manrope runs past 90). Editor, IBM Plex Sans, 64ch (538 px): at most 87, decide callouts 89. Desk, IBM Plex Sans, 72ch (template.html:171; 605 px): 100 characters on Settings ('A score is a checklist of the playbook's rules: it predicts nothing. Every threshold carries a tag: ') and on Publish, 93 at 13 px; stage heads at 68ch (:330, :333). The Editor's verifier measured 1ch at 8.39 px in this face, so 72ch holds about 93 to 102 characters. The rounds graded lines of 98 to 99 trivial (Editor B4-19) and 148 minor (Lab V4-05)."
+  },
+  {
+   "id": "SX-42",
+   "severity": "polish",
+   "apps": [
+    "lab",
+    "editor",
+    "booster",
+    "renderbrief"
+   ],
+   "owner": "lab, editor, booster",
+   "dimension": "accessibility, motion and feedback",
+   "title": "How a Copy is said: RenderBrief says it on the button and in the page's one status line, never over a refusal or warning; the Lab, the Editor and the Desk say it on the button only. None of the four can hide a showing warning with a Copy",
+   "evidence": "sx.cjs copy (MutationObserver on every live region; Apps-card Copy twice; clipboard granted, clipboard rejected, storage blocked; 1440 and 390): head - Lab says 'Copied channel-booster desk.' in its role=status dock, Editor in #suite-status (home, refusal page), #status (Workbench), #play-status (review.html), Desk in #toast-live, RenderBrief in its notice as before; a repeat is said again; a rejected clipboard says 'Selected <cmd>, ready to copy.'; with storage blocked the Lab's storage alert and the Desk's data-loss lines stay shown with their words. Base: nothing said in the Lab, the Editor or the Desk.",
+   "proposal": {
+    "suite": "RenderBrief's rule for every Copy: the word on the button (unchanged), and 'Copied <command>.' or 'Selected <command>, ready to copy.' in the page's one polite status region, never replacing a showing refusal or warning.",
+    "lab": "hovercards.ts done(): also write the words to the page's one role=status region (the visually hidden .local region from V4-17).",
+    "editor": "suite.mjs (and review_page.py's copy): write to one visually hidden polite region in the suite shell.",
+    "booster": "template.html:1452-1459: write to #toast-live (its one polite region, V4-04) without showing a toast.",
+    "renderbrief": "None (reference)."
+   },
+   "reference": "renderbrief",
+   "referenceWhy": "It is the only app whose Copy result reaches assistive technology, and its guard is proven not to hide a refusal or warning (reverify §3).",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/copyguard.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/copyguard.json"
+   ],
+   "status": "fixed",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "fixed",
+    "renderbrief": "holds (reference)",
+    "editor": "fixed",
+    "booster": "fixed"
+   },
+   "evidenceRound4": "copyguard.log (Apps card Copy, clipboard granted, MutationObserver on every live region; storage working and blocked). RenderBrief: the button word plus 'Copied npm run lab.' in the visible role=status line on Projects (and Settings), withheld while the line shows a refusal or warning (src/ui/hint/Hint.tsx:184-219, ProjectsPage.tsx:148, SettingsPage.tsx:82; reverify N-2, P-2). Lab (src/ui/hovercards.ts:189-194), Editor (editor-home/suite.mjs:219-228, review_page.py:596-599), Desk (template.html:1452-1459): 'Copied' or 'Selected' on the button for 1.6 s and 0 changes to any live region. With storage blocked, every warning stayed shown with its words in all four ('Not saved: this tab only' and the storage alert in the Lab, the data-loss lines on the Desk, the Editor's media warning). The Desk's Plan 'Copy Markdown' says 'Runbook copied as Markdown.' in its toast and #toast-live, placed clear of the page's warnings at 1440 and 390. A screen-reader user hears a Copy in RenderBrief; elsewhere only if the reader voices the focused button's text change."
+  },
+  {
+   "id": "SX-43",
+   "severity": "polish",
+   "apps": [
+    "renderbrief",
+    "booster",
+    "lab",
+    "editor"
+   ],
+   "owner": "lead (a ruling)",
+   "dimension": "responsive and touch",
+   "title": "Under 360 px the Lab's ruled three-row header is not alone: RenderBrief and the Desk take three rows there too, unruled; the Editor keeps two",
+   "evidence": "sx.cjs narrow at 100% text: Lab 141 px at 320/340, 101 from 354; RenderBrief 141 at 320 to 354, 101 from 360; Desk 144 at 320 to 354, 107 from 360; Editor 103 everywhere; 0 px sideways. Identical at the bases. Accepted under the lead's SX-43 ruling.",
+   "proposal": {
+    "suite": "Either extend the ruling to the suite (spec 2.2: 'below 360 px at 100% text a header may take a third row rather than overlap') or ask RenderBrief and the Desk for two rows there; the Editor shows two rows fit when row 2 is short.",
+    "lab": "None.",
+    "renderbrief": "None until the ruling.",
+    "booster": "None until the ruling.",
+    "editor": "None."
+   },
+   "reference": "lab",
+   "referenceWhy": "The ruled trade (no overlap at enlarged text) is the same one RenderBrief and the Desk make.",
+   "leadDecision": "Extend the narrow-phone exception to RenderBrief and the Desk, or ask them for two rows under 360 px.",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/navfocus.log"
+   ],
+   "status": "accepted under ruling",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds (ruled)",
+    "renderbrief": "accepted under ruling",
+    "editor": "holds",
+    "booster": "accepted under ruling"
+   },
+   "evidenceRound4": "navfocus.log, home at 100% text: Lab 141 px, 3 rows at 320 and 340, 101 px from 354 (the round-4 ruling); RenderBrief 141 px, 3 rows at 320, 340 and 354, 101 from 360; Desk 144 px, 3 rows at 320 to 354, 107 from 360; Editor 103 px, 2 rows at every width from 320. No overlap and no sideways scroll anywhere. Spec 2.2 allows two rows and 112 px on a phone; decisions.md records the exception for the Lab only. All 390-and-wider phone checks hold (SX-11)."
+  },
+  {
+   "id": "SX-44",
+   "severity": "polish",
+   "apps": [
+    "booster",
+    "lab",
+    "renderbrief",
+    "editor"
+   ],
+   "owner": "booster",
+   "dimension": "hierarchy, components",
+   "title": "Since round 4 the wordmark leads home in three apps (the Editor joined the Lab and RenderBrief); the Desk's is plain text",
+   "evidence": "sx.cjs wordmark: the Desk's wordmark is <h1><button class=brand-home>Channel Booster</button></h1>, named 'Channel Booster', 32 px tall, the first Tab stop after the skip link, 2 px solid ring (17.65:1 dark); a press opens Today with focus on Today's h2 at scrollY 0. Base: plain h1. Lab, RenderBrief and the Editor unchanged (links home).",
+   "proposal": {
+    "booster": "Make the wordmark a control that opens Today, named 'Channel Booster' (its words first), with the suite's focus ring; check the pins on the header's h1 first.",
+    "lab": "None.",
+    "renderbrief": "None.",
+    "editor": "None."
+   },
+   "reference": "lab",
+   "referenceWhy": "Three of the four apps (and the web's convention) take the wordmark home.",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/pairs/headers-1440-dark.png",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/probe-summary.txt"
+   ],
+   "status": "fixed",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds",
+    "renderbrief": "holds",
+    "editor": "holds",
+    "booster": "fixed"
+   },
+   "evidenceRound4": "Lab App.tsx:320 (<h1><a href=\"#/home\">Production Lab</a></h1>); RenderBrief OperatorShell.tsx:153 (RouteLink to /projects); Editor home index.html:816 (<a class=\"brand\" href=\"#home\">, round 4, 6f6ba61 'Lead home from the Editor home's wordmark, as on every editor page'), the Workbench (workbench.html:17-18, to /) and review.html (review_page.py:674, Drafts in a new tab); the Desk template.html:1301 (<div class=\"brand\">…<h1>Channel Booster</h1></div>, no control). The probe's header row now lists 'Video Editor' as a control (round 3 did not)."
+  },
+  {
+   "id": "SX-45",
+   "severity": "polish",
+   "apps": [
+    "booster",
+    "renderbrief",
+    "lab",
+    "editor"
+   ],
+   "owner": "booster, renderbrief",
+   "dimension": "accessibility, hierarchy",
+   "title": "Focus after a rail press differs: the Lab and the Editor focus the new page's title, RenderBrief its main region, the Desk keeps it on the pressed rail button (pre-existing; first recorded)",
+   "evidence": "sx.cjs railfocus from 1,123 to 1,200 px down Settings, mouse and keyboard, 1440 and 390: RenderBrief focuses the new page's h1 ('Your projects', 'The Everyday Carry'), title on screen, next Tab into the page (base: main#main-content). Desk focuses the stage h2 ('Review', 'Idea bank') with V4-08's scroll position kept (36 px at 1440, as base), next Tab into the page (base: focus stayed on the rail button, next Tab 'Videos' in the rail). Lab and Editor unchanged (h2).",
+   "proposal": {
+    "suite": "A rail press that changes the page puts focus on the new page's title (tabindex=-1, focused with preventScroll), so a screen reader names the page and the next Tab enters it.",
+    "renderbrief": "Focus the page's h1 instead of main for page routes (section items unchanged).",
+    "booster": "After a stage press, focus the stage's h2 with preventScroll (V4-08's scroll position unchanged).",
+    "lab": "None.",
+    "editor": "None."
+   },
+   "reference": "lab",
+   "referenceWhy": "The Lab and the Editor already do it; the title is the page's name.",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4/work/r4/navfocus.log"
+   ],
+   "status": "fixed",
+   "statusRound4": "new",
+   "perApp": {
+    "lab": "holds",
+    "renderbrief": "fixed",
+    "editor": "holds",
+    "booster": "fixed"
+   },
+   "evidenceRound4": "navfocus.log, from 1,123 to 1,500 px down Settings, a rail press by mouse and by keyboard at 1440 and 390: Lab and Editor open the page at the top and focus its title (h2#library-title, h2#handoffs-title, h2#h-cuts, h2#h-drafts); RenderBrief opens at the top and focuses main#main-content (Showcase; Studio's section items scroll to their section and focus it); the Desk opens where the rail sticks (its V4-08) and keeps focus on the pressed rail button. Every new page's title is on screen in all four."
+  },
+  {
+   "id": "SX-46",
+   "severity": "major",
+   "status": "new",
+   "apps": [
+    "editor"
+   ],
+   "owner": "editor",
+   "dimension": "accessibility, components",
+   "title": "The Editor home's Cuts 'Open in Studio' (11 links) and Drafts 'Open review' (2 links) are named without the words they show (WCAG 2.5.3, Level A; axe serious); Home's recent-draft links don't start with their words",
+   "evidence": "names-head-1440.log, names-head-390.log (and the same at base 489a936, names-base-*.log): #cuts 'Open in Studio' named 'Open <cut title> in Studio (new tab)' (e.g. 'Open Garnet + Uncle Bob + Forge 50 in Studio (new tab)'), starts false, contains false; #drafts 'Open review' named 'Open the review of <draft> (new tab)', starts false, contains false; axe label-content-name-mismatch rates both serious on #cuts and #drafts at 1440 and 390 (the only Label-in-Name failures left in the suite). #home's recent-draft link shows 'Northline coast teaser' and is named 'Open the review of Northline coast teaser (new tab)': contains, so axe passes it, but it doesn't start with its words. Source: editor-home/home.mjs:420 (Open in Studio), :640 (Open review), :304 (recent draft). Pre-existing (lines untouched since base) and outside round 4's sample (lin.mjs ran home, the Workbench and review.html), so the fixer's SX-34 work never met it: the new e2e runs Label in Name on home, the Workbench and a review only (tests/suite-shell.spec.mjs:94), and its every-new-tab-link test checks the ' (new tab)' ending, not the start. It is the same class and severity as SX-34, on two of the Editor home's seven pages.",
+   "measurements": {
+    "editor": "#cuts 11 links, #drafts 2 links: starts false, contains false, axe serious at 1440 and 390; #home 1 link: starts false, contains true; head = base"
+   },
+   "pins": "tests/editor-home.spec.mjs:471 pins 'Open Garnet + Uncle Bob + Forge 50 in Studio (new tab)'. No test pins the Drafts or recent-draft names (editor-home.spec.mjs:141/187 pin the visible 'Open review' only).",
+   "proposal": {
+    "editor": "home.mjs:420 aria-label `Open in Studio: ${cut.title} (new tab)`; home.mjs:640 `Open review: ${d.title} (new tab)`; home.mjs:304 `${d.title}: open its review (new tab)`. Rewrite editor-home.spec.mjs:471 by name in the same commit (needs the lead's ruling, below). Extend tests/suite-shell.spec.mjs: run axe's label-content-name-mismatch on all seven home pages (#home, #cuts, #render, #import, #edit, #drafts, #settings), and make the every-new-tab-link test assert the name starts with the visible words as well as ending ' (new tab)'.",
+    "lab": "None.",
+    "renderbrief": "None.",
+    "booster": "None.",
+    "suite": "Every app's Label-in-Name run covers every page, not a sample."
+   },
+   "reference": "renderbrief",
+   "referenceWhy": "Its provider links and palette row already use the '<words>... (new tab)' shape under a test that walks every target=_blank link.",
+   "leadDecision": "Extend the SX-34 tested-name exception to the Editor's 'Open in Studio' names (pin editor-home.spec.mjs:471), as for RenderBrief.",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/names-head-1440.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/names-head-390.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/names-base-1440.log"
+   ]
+  },
+  {
+   "id": "SX-47",
+   "severity": "minor",
+   "status": "new (pre-existing at the bases)",
+   "apps": [
+    "booster",
+    "lab"
+   ],
+   "owner": "booster, lab",
+   "dimension": "accessibility (focus visible), responsive",
+   "title": "A Tab stop at the end of a phone rail leaves the focused pill and its ring partly past the window: the Desk at 390 (100% text), the Lab at 390 (200% text); the Desk's header ring is cut 2.5 px at the top at 1440 with 200% text",
+   "evidence": "shellbar-head.log walk, confirmed by ringdetail.cjs after 400 to 1500 ms, with phone emulation too: Desk 390x844, 100% text, Tab to 'Plan' (322.7 to 380.5 in a rail ending at 378), 'Videos' (327.2 to 399.7, past the 390 window) and 'Settings' (309.4 to 390.6): the pill's right end and its ring are cut (work/ring-desk-crops.png). Lab 390x844, doubled text: 'Library' 319 to 438 with the scroller at scrollLeft 0, 'Editor outputs' 276 to 495: half the pill and its ring past the window. Desk 1440x900, doubled text: the header controls sit at y 0.5 to 1.6 in a 64 px header with no block padding, so the 2 px ring at 2 px offset is cut 2.5 px at the window's top (Apps, the baseline chip, AI mode, and the new wordmark button). Every case is identical at the bases (4e45fab, d1d20a0), the wordmark aside (new control, same row). Round 4's walk recorded the Desk clean at 390 with its own check; mine requires the ring's whole reach inside the scroller's and the window's box. WCAG 2.4.11 (AA) passes (never wholly hidden); the hard bar's 'a visible ring at every stop' does not, strictly.",
+   "measurements": {
+    "booster": "390/100%: 3 rail stops cut by 2.5 to 21.7 px; 1440/200%: 4 header stops cut 2.5 px at the top",
+    "lab": "390/200%: Library and Editor outputs 48 and 105 px past the window",
+    "renderbrief": "see SX-48",
+    "editor": "none"
+   },
+   "proposal": {
+    "booster": "nav.rail (phone): on focusin, bring the focused pill wholly inside the rail with its ring (scrollIntoView({inline:'nearest', block:'nearest'}) after the browser's own scroll, or compute from the rail's box minus scroll-padding-inline); header.top: padding-block 4px when the header wraps or grows (min-block-size stays 64).",
+    "lab": "The phone rail: the same focus rule (the route effect already centres the current pill; do it for the focused pill too).",
+    "suite": "Add to every app's shell walk: the focused control's box plus its ring reach lies inside its scroller and the window, at 390 with 100% and 200% text."
+   },
+   "reference": "editor",
+   "referenceWhy": "Its phone rail keeps every focused pill and ring inside at 390 at both text sizes.",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/shellbar-head.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/ringdetail-head.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/ringdetail-base.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/work/ring-desk-crops.png",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/work/ring-rb-lab.png"
+   ]
+  },
+  {
+   "id": "SX-48",
+   "severity": "polish",
+   "status": "new (at the head)",
+   "apps": [
+    "renderbrief"
+   ],
+   "owner": "renderbrief",
+   "dimension": "accessibility (focus visible)",
+   "title": "RenderBrief at 1024x768 with 200% text: the icon rail's last item, Product story, takes focus flush with the window's foot, so its ring's bottom edge is cut",
+   "evidence": "shellbar-head.log and ringdetail-head.log: Tab to 'Product story' leaves it at 672.2 to 767.8 in a rail scroller 71 to 768, so the 2 px ring at 2 px offset is cut at the window's bottom (work/ring-rb-lab.png, left); at base f0a6fd8 it sat at 582 to 678 with the ring whole. The SX-39 rail (labels wrapping in 133 px) and the SX-40 one-row header make the rail's list longer than the window, and the rail scroller's own 10 px padding isn't honoured by the focus scroll.",
+   "proposal": {
+    "renderbrief": "shell.css: scroll-padding-block: 8px on .shell-rail (the scroller) so a focused item's ring stays inside; add the rail to the 200% focus walk at 768 and 1024.",
+    "lab": "None.",
+    "editor": "None.",
+    "booster": "None."
+   },
+   "reference": "lab",
+   "referenceWhy": "Its rail keeps every ring whole at 1024 with 200% text.",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/ringdetail-head.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/ringdetail-base.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/work/ring-rb-lab.png"
+   ]
+  },
+  {
+   "id": "SX-49",
+   "severity": "minor",
+   "status": "new (pre-existing at the bases)",
+   "apps": [
+    "lab",
+    "editor",
+    "booster",
+    "renderbrief"
+   ],
+   "owner": "suite (spec 2.6), then lab, editor, booster",
+   "dimension": "accessibility (keyboard), responsive",
+   "title": "At 200% text a long tooltip card outgrows spec 2.6's min(60vh, 420px) cap and scrolls with nothing in it to focus, so a keyboard user can't read its last lines (axe scrollable-region-focusable, serious)",
+   "evidence": "tips200.cjs (every visible tooltip trigger focused, doubled text, 1440 and 390), identical at head and base: Lab Settings (hc-_r_13_: 492 px of content in 418); Editor Settings (564 in 418) and review.html 'About' (hc-about: 672 in 418; also in shellbar-head.log); Desk Today (hc-58: 561 in 418) and Settings (hc-12: 582 in 418). axe's scrollable-region-focusable fails each with the card open. RenderBrief's sampled tooltips (Projects, Settings, Studio: 32) never overflow. A screen reader still gets the words through aria-describedby; a sighted keyboard user at 200% text loses the overflow. Not in round 4's sample (its axe runs with a tooltip open were at 100% text).",
+   "proposal": {
+    "suite": "Amend spec 2.6: a tooltip card is as tall as the room on its roomier side (max-height: calc(100dvh - 32px), placed as SX-37 places the Apps card), so at 200% text it doesn't scroll (every measured card fits: 672 < 812 at 390x844); a card that would still scroll opens as a pinned group card whose content takes focus.",
+    "lab": "hovercards: tooltip max-height to the room (styles.css), placement as the Apps card's.",
+    "editor": "suite.mjs and review_page.py: the same.",
+    "booster": "template.html: the same.",
+    "renderbrief": "None now; take the same rule."
+   },
+   "reference": "renderbrief",
+   "referenceWhy": "Its tooltips are short enough never to overflow at 200% text.",
+   "leadDecision": "Spec 2.6 sets the cap, so the change is a suite ruling.",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/tips200-head.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/tips200-base.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/tipaxe-head.log"
+   ]
+  },
+  {
+   "id": "SX-50",
+   "severity": "polish",
+   "status": "new",
+   "apps": [
+    "booster",
+    "renderbrief",
+    "editor"
+   ],
+   "owner": "booster, renderbrief, editor",
+   "dimension": "components, security hygiene",
+   "title": "New-tab links carry two rel recipes: 'noopener noreferrer' (Lab everywhere, the Apps cards of the Editor and the Desk) and 'noopener' alone (the Desk's Field guide, RenderBrief's Apps rows and Settings Open, the Editor home's Open review, Open in Studio and recent drafts)",
+   "evidence": "names-head-1440.log rel column. The Desk's Field guide (template.html:1953) is the only off-machine link among them (claude.ai); no referrer can leave in practice: desk-server sends Referrer-Policy: no-referrer (src/desk-server.ts:353, :557) and a file:// page sends none. The others go to 127.0.0.1 apps or the Editor's own review pages.",
+   "proposal": {
+    "booster": "Field guide rel='noopener noreferrer'.",
+    "renderbrief": "AppsSwitcher.tsx, SettingsPage.tsx:151, App.tsx:348: rel='noopener noreferrer'.",
+    "editor": "home.mjs:293, :304, :420, :640: rel='noopener noreferrer'.",
+    "lab": "None.",
+    "suite": "Every target=_blank link: rel='noopener noreferrer'."
+   },
+   "reference": "lab",
+   "referenceWhy": "Every new-tab link already carries both.",
+   "pairs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/names-head-1440.log"
+   ]
+  }
+ ],
+ "todo": {
+  "editor": [
+   "SX-46 / SX-34 (major, first: it holds the suite's verdict): name #cuts 'Open in Studio' `Open in Studio: <cut> (new tab)` (home.mjs:420, rewriting the pin editor-home.spec.mjs:471 by name under the lead's ruling), #drafts 'Open review' `Open review: <draft> (new tab)` (home.mjs:640), Home's recent-draft link `<draft>: open its review (new tab)` (home.mjs:304); run label-content-name-mismatch on all seven home pages and assert every new-tab name starts with its words.",
+   "SX-50 (polish): rel=noopener noreferrer on home.mjs:293, :304, :420, :640.",
+   "SX-49 (minor, after the spec ruling): tooltip max-height to the room (suite.mjs, review_page.py)."
+  ],
+  "renderbrief": [
+   "SX-48 (polish): scroll-padding-block on .shell-rail so the 1024/200% Product story ring stays whole.",
+   "SX-50 (polish): rel=noopener noreferrer on the Apps rows, Settings' Open and the palette's external rows."
+  ],
+  "lab": [
+   "SX-47 (minor, pre-existing): keep a focused phone-rail pill and its ring inside the rail at 390 with 200% text.",
+   "SX-49 (minor, after the spec ruling): tooltip max-height to the room."
+  ],
+  "booster": [
+   "SX-47 (minor, pre-existing): keep a focused phone-rail pill and its ring inside the rail at 390; header block padding so the 1440/200% ring is whole.",
+   "SX-49 (minor, after the spec ruling): tooltip max-height to the room.",
+   "SX-50 (polish): Field guide rel='noopener noreferrer'."
+  ]
+ },
+ "leadDecisions": [
+  "SX-46: extend SX-34's tested-name exception to the Editor's 'Open in Studio' names (pin tests/editor-home.spec.mjs:471), so the Editor can name them 'Open in Studio: <cut> (new tab)'.",
+  "The Editor's new devDependency @axe-core/playwright 4.13.0 (package.json and the lockfile; dev-only, nothing ships with the pages) brings Label in Name into its e2e. The Booster's equivalent (axe-core in its gate) is held for the owner: confirm the Editor's stands, or hold both.",
+  "The Desk's fonts: IBM Plex Sans stays one variable file (45.7 KB for 100 to 700) where four statics would weigh 93.9 KB, against the letter of 'only the weights in use'; the data URIs are inlined by render.mjs into the built single-file index.html (equal to a fresh render, 0 font requests, OFL texts and SHA-256s recorded), not pasted into template.html as the fix brief said. Accept, or ask for the statics.",
+  "The Desk's gate has no axe run (axe-core held for the owner); the fixer added a Chromium-tree stand-in (G8 v6). My axe run with label-content-name-mismatch on all 13 stages: clean.",
+  "The Lab changed the Edit stage link's visible words from 'Open the editor' to 'Open the Video Editor' to keep its three-times-tested name. Accept, or rule that the name moves instead ('Open the editor (new tab)', three pins).",
+  "SX-49: spec 2.6's tooltip cap (min(60vh, 420px)) meets 200% text; amend it so tooltip cards take the room their side of the trigger has.",
+  "SX-47 is present at the merged bases (the Desk at 4e45fab after PR #40, the Lab at d1d20a0): decide whether it holds these PRs or follows them."
+ ],
+ "todoFiles": [],
+ "pairsDir": "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/pairs",
+ "workDir": "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/work",
+ "logsDir": "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs",
+ "scriptsDir": "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/scripts",
+ "recheck2": {
+  "generatedAt": "2026-11-29",
+  "scope": "The Editor's SX-46 fix only: one commit on 93ba2ca, by a separate fixer, judged in a fresh clone (work/editor2). The other three heads are unchanged and their verdicts stand.",
+  "heads": {
+   "lab": "3669a66",
+   "renderbrief": "397279d",
+   "editor": "f956b94",
+   "booster": "67fe5c2"
+  },
+  "editorHead": "f956b94b383225a33be07b8750f63e52efb6e2db",
+  "editorParent": "93ba2ca",
+  "fetch": "git clone --no-hardlinks /home/user/video-editor work/editor2; git fetch origin refs/remotes/origin/mission/w31-round4-suite (the local repo's tracking ref, at f956b94); checkout FETCH_HEAD. node_modules copied from my 93ba2ca clone (identical lockfile).",
+  "ruling": "decisions.md 'Round-4 re-check rulings': 'Open in Studio: <cut> (new tab)', 'Open review: <draft> (new tab)', '<draft>: open its review (new tab)'; the SX-34 tested-name exception covers these pins.",
+  "names": {
+   "method": "names.cjs (ONLY=editor), my own probe: every rendered target=_blank link on the seven home pages, the Workbench, review.html (northline) and the refusal page (harbour), every card holding one opened, Chromium's computed name vs the rendered words; axe label-content-name-mismatch on each page and with the Apps card open. 1440 and 390.",
+   "result": "49 of 49 links start with their words and end ' (new tab)' at 1440 and at 390 (at 93ba2ca: 35 of 49). Cuts: 11 x 'Open in Studio: <cut> (new tab)'; Drafts: 'Open review: Northline coast teaser (new tab)', 'Open review: Edited approval (new tab)'; Home: 'Northline coast teaser: open its review (new tab)'. axe label-content-name-mismatch: 0 on all ten pages, page and Apps card open, at both widths (at 93ba2ca: serious on #cuts and #drafts).",
+   "logs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/names-head2-1440.log",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/names-head2-390.log"
+   ]
+  },
+  "status": {
+   "SX-34": {
+    "editor": "fixed"
+   },
+   "SX-46": {
+    "editor": "fixed"
+   }
+  },
+  "regression": {
+   "method": "At f956b94: shellbar.cjs on Editor home, the Workbench and review.html (both themes, 1440/1024/768/390, 100% and 200%: axe WCAG 2.2 A/AA + Label in Name on the page, with Apps open and a tooltip open; targets; sideways; focus walk), and sx.cjs ring, still, apps200, head200, copy, railfocus, side200, narrow and wordmark for the Editor's surfaces, diffed against the same runs at 93ba2ca.",
+   "result": "Shell bar output identical to 93ba2ca on all 48 runs (the only axe finding is review.html's 'About' tooltip at 200%, SX-49, as before). Every SX probe row identical, apart from the fixture folder's longer name widening the folder chip (my fixture path, not the app) and the Drafts page's next Tab now reading 'Open review: Northline…' (the fix). No SX item regressed.",
+   "logs": [
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/shellbar-head2-editorhome.stdout",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/shellbar-head2-workbench.stdout",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/shellbar-head2-reviewhtml.stdout",
+    "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/sx-head2-*.stdout"
+   ]
+  },
+  "neverList": {
+   "diff": "git diff 93ba2ca..f956b94: editor-home/home.mjs (three aria-labels, three comments), tests/editor-home.spec.mjs (three pins), tests/suite-shell.spec.mjs (two tests). No visible word, href, id, route, rel, storage key, CSP or header changed; no CSS; no dependency; no skip, fixme or only; no model name outside the mandated trailer; both trailer lines present.",
+   "pins": {
+    "tests/editor-home.spec.mjs:471": "aria-label 'Open Garnet + Uncle Bob + Forge 50 in Studio (new tab)' -> 'Open in Studio: Garnet + Uncle Bob + Forge 50 (new tab)': exactly the Cuts name the fix moved. Passes at f956b94; the new pin fails on 93ba2ca (Received the old name).",
+    "tests/editor-home.spec.mjs:146": "the link the review is opened by, /Open the review/ -> exact 'Open review: Northline coast teaser (new tab)': the Drafts name the fix moved, now held exactly (stronger). Passes at f956b94; fails on 93ba2ca (30 s, no such link).",
+    "tests/editor-home.spec.mjs:48": "the no-review-link check, /Open the review/ -> /^Open review/: the same check under the new Drafts name; left as it was it would match no name at f956b94 and pass on nothing. Passes at both (a negative check), as it should.",
+    "named": "All three are named, with their test titles, in the commit message."
+   },
+   "tests": {
+    "suite-shell.spec.mjs 'SX-34, SX-46: every link that opens a new tab is named with the words it shows first…'": "Keeps the ' (new tab)' ending check; adds starts-with-its-words for every target=_blank link (shown or in a closed card), the computed name of each shown link against ^<words>.* (new tab)$, the three new names exactly, and the refusal page. Fails on 93ba2ca (14 names, exactly my SX-46 list), passes on f956b94.",
+    "suite-shell.spec.mjs 'Label in Name: axe finds no name that leaves out the words…'": "Runs on all ten pages (was three) at 1440 and 390, keeps the 'the rule ran' assertion per page, collects every page's violations and asserts one empty map (same strength, fuller report). Fails on 93ba2ca (26 serious: #cuts 11 and #drafts 2, at both widths), passes on f956b94.",
+    "run": "At f956b94 the whole tests/suite-shell.spec.mjs: 12 of 12 passed (47 s). On 93ba2ca, with f956b94's spec copied in as an untracked file (deleted after; clone clean): the two strengthened tests fail as above. EDITOR_E2E_DIR and results outside the repo.",
+    "logs": [
+     "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/suite-shell-f956b94.log",
+     "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/suite-shell-red-93ba2ca.log",
+     "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/pins-f956b94.log",
+     "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/pins-red-93ba2ca.log"
+    ]
+   },
+   "verdict": "Clean."
+  },
+  "newFindings": [
+   {
+    "id": "SX-51",
+    "severity": "polish",
+    "holdsMerge": false,
+    "status": "new (pre-existing at the bases)",
+    "apps": [
+     "editor",
+     "booster"
+    ],
+    "owner": "editor, booster",
+    "dimension": "accessibility (speech input), components",
+    "title": "File pickers whose button words aren't in their names: the Editor's #edit-file, #edit-style-file and the Workbench's #transcript-file (reported by the SX-46 fixer); the same pattern on the Desk's Publish File A and File B",
+    "evidence": "pickers.cjs at f956b94: #edit-file shows 'Choose a kit or plan…' and is named 'Editor kit or plan (JSON)'; #edit-style-file 'Choose a style profile…' / 'Director's style profile (optional)'; the Workbench's #transcript-file 'Choose a file…' / 'Transcript JSON'; the Desk's #pb-file-a and #pb-file-b show 'Choose an image' (its word span aria-hidden) and are named 'File A' and 'File B'. Each input is named, through aria-labelledby or label for, by the field's own visible label, which the name matches exactly, so WCAG 2.5.3 is met on that label and axe's label-content-name-mismatch passes (it doesn't apply: the input has no text of its own). The button's words are a second visible text a speech user may say ('click Choose a kit or plan') and wouldn't reach. RenderBrief names its pickers by their button words ('Import handoff', 'Import JSON bundle'); the Lab's inputs are hidden behind real buttons. Unchanged since 489a936 (Editor) and 4e45fab (Desk). The names are tested: editor-home.spec.mjs:1323-1324 (getByLabel, substring), workbench.spec.mjs:185 ('Transcript JSON', exact).",
+    "grade": "Polish on the rounds' scale: no WCAG failure and no axe finding, speech-input friction only, pre-existing, and the same shape in two apps. It does not hold the merge.",
+    "proposal": {
+     "editor": "Append the button words to each name after the field label (aria-labelledby='edit-file-label <id of the button words>'), giving 'Editor kit or plan (JSON) Choose a kit or plan…'; the substring pins at editor-home.spec.mjs:1323-1324 hold, workbench.spec.mjs:185 ('Transcript JSON', exact) would need a ruling.",
+     "booster": "Drop aria-hidden from .file-word and add it to the name after 'File A' / 'File B'.",
+     "suite": "Next round, with SX-47 to SX-50: a picker's name starts with its field label and holds the words its button shows."
+    },
+    "logs": [
+     "/tmp/claude-0/-home-user-Grok-UI-test/531fccf3-36c6-5bcf-b0cb-f8999ce81d2d/scratchpad/w32/suite/round4-recheck/logs/pickers-head2.log"
+    ]
+   }
+  ],
+  "otherFixerNotes": "The fixer's keeper fields ('From', 'To' named 'Keeper N From (seconds)') contain their words, so they pass 2.5.3 and axe; not a finding. Its probe-noise items (selects, the 's' unit) are not findings either.",
+  "acceptance": "Unchanged: the commit touches only three aria-labels, so every section 5 item measured at 93ba2ca holds (shell bar and SX rows identical).",
+  "counts": {
+   "blocker": 0,
+   "major": 0,
+   "minor": 2,
+   "polish": 3
+  },
+  "openFollowUps": "Ruled not to hold these PRs: SX-48, SX-47, SX-50, SX-49 (lead, 2026-11-29); plus SX-51 (polish, new here).",
+  "suitePasses": true,
+  "verdict": "The suite passes at Lab 3669a66, RenderBrief 397279d, Editor f956b94 and Booster 67fe5c2. SX-46 and SX-34 are closed in the Editor: all 49 of its new-tab links on ten pages start with their words and end ' (new tab)' at 1440 and 390, and axe's Label in Name finds nothing anywhere in the suite. Nothing in the SX table regressed, every acceptance item holds, the never-list is clean, and the strengthened tests fail on 93ba2ca and pass on f956b94. The hard bar holds on axe, contrast, targets and sideways scroll; its focus-ring clause still fails strictly at the stops in SX-47 (present at the bases) and SX-48 (polish), which the lead has ruled follow-ups that don't hold these PRs. The fixer's three file pickers (SX-51, with the same pattern on the Desk) are polish and don't hold the merge."
+ }
+}

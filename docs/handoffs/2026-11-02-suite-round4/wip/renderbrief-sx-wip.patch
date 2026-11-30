@@ -1,0 +1,183 @@
+diff --git a/src/ui/experience.css b/src/ui/experience.css
+index d1bb3d7..9176e29 100644
+--- a/src/ui/experience.css
++++ b/src/ui/experience.css
+@@ -79,15 +79,19 @@
+ }
+ /* The brand header is the suite's height: one 64 px row on a desktop, at most two rows (112 px) on a phone, with its
+    controls at the 32 px header-control height. The brand CTA keeps its own look (D5). 64 px is a minimum, so a larger
+-   text size grows the row instead of cutting the lockup. */
++   text size grows the row instead of cutting the lockup. It wraps by its content: where the actions can't share the
++   row (200 % text at 768), they take a second row at the right, as on a phone, instead of running past the window.
++   The block padding keeps a wrapped header off its edges; one row stays 64 px (the 48 px lockup, 7 px a side and the
++   rule). */
+ .rb-nav {
+   container: rb-nav / inline-size;
+   min-height: 64px;
+-  padding: 0 var(--brand-edge);
++  padding: 7px var(--brand-edge);
+   display: flex;
++  flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+-  gap: 28px;
++  gap: 8px 28px;
+   border-bottom: 1px solid var(--paper-a13);
+ }
+ .rb-brand-link {
+@@ -840,6 +844,7 @@
+   margin-top: 23px;
+ }
+ .rb-footer {
++  container: rb-footer / inline-size;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+@@ -847,11 +852,20 @@
+   border-top: 1px solid var(--paper-a16);
+   padding: 28px var(--brand-edge);
+ }
++/* The links wrap by their words where the footer runs out of room in its own text (200 % text), so nothing ends past
++   the window: the story clips what would, and cut its Identity link at 390 and its build line's About at 1024. While
++   the footer has room for them on one line (36em), they keep it and never shrink, as at 100 % text. */
+ .rb-footer nav {
+   display: flex;
+-  gap: 24px;
++  flex-wrap: wrap;
++  gap: 8px 24px;
+   font-size: var(--fs-meta);
+ }
++@container rb-footer (min-width: 36em) {
++  .rb-footer nav {
++    flex-shrink: 0;
++  }
++}
+ .rb-footer nav a {
+   text-decoration: none;
+   color: var(--paper-3);
+@@ -926,7 +940,7 @@
+ }
+ @media (max-width:1150px) {
+   .rb-nav {
+-    gap: 20px;
++    column-gap: 20px;
+   }
+   .rb-nav nav {
+     gap: 18px;
+diff --git a/src/ui/identity-expansion.css b/src/ui/identity-expansion.css
+index 376af32..80b8265 100644
+--- a/src/ui/identity-expansion.css
++++ b/src/ui/identity-expansion.css
+@@ -89,9 +89,11 @@
+ .rb-brand-system .rb-eyebrow {
+   color: var(--warm-36b);
+ }
++/* The two lockups sit side by side while each has room for its lockup (14em, the lockup and its padding), and one
++   above the other where they don't (200 % text at 768), instead of pushing the second past the frame. */
+ .rb-brand-specimens {
+   display: grid;
+-  grid-template-columns: 1fr 1fr;
++  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+   margin: 54px 0;
+ }
+ .rb-brand-specimens>div {
+diff --git a/src/ui/projects.css b/src/ui/projects.css
+index 4750f9c..3be5f21 100644
+--- a/src/ui/projects.css
++++ b/src/ui/projects.css
+@@ -22,7 +22,8 @@
+ .pj-create form { align-items: start; }
+ .pj-create form > .btn { align-self: start; margin-top: calc(var(--fs-small) * 1.45 + 6px); }
+ .pj-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+-.pj-filters { display: flex; gap: 4px; }
++/* The filters wrap by their words: at 200 % text on a phone All goes under the other two instead of past the window. */
++.pj-filters { display: flex; flex-wrap: wrap; gap: 4px; }
+ .pj-filters button { display: inline-flex; align-items: center; gap: 6px; min-height: var(--h-btn); padding: 6px 14px; border: 1px solid transparent; border-radius: var(--r-pill); color: var(--muted); background: transparent; font: var(--fs-body) var(--body); cursor: pointer; }
+ @media (hover: hover) { .pj-filters button:hover:not([aria-pressed="true"]) { color: var(--ink); background-color: var(--fill-hover); } }
+ .pj-filters button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); background-color: var(--fill-selected); font-weight: 600; }
+diff --git a/src/ui/settings.css b/src/ui/settings.css
+index 8bdaf9a..51dd767 100644
+--- a/src/ui/settings.css
++++ b/src/ui/settings.css
+@@ -35,7 +35,16 @@ fieldset.opts legend { float: left; width: 100%; margin-bottom: 6px; padding: 0;
+ dl.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; margin: 0; font-size: 14px; }
+ dl.kv dt { color: var(--muted); }
+ dl.kv dd { margin: 0; }
+-.kv-code { font: var(--fs-small) var(--mono); }
++/* A card too narrow in its own text for a label and its value side by side (16em: the longest label and the longest
++   unbroken value, such as the address) puts each value under its label, so at 200 % text on a phone or a tablet no word
++   runs past the card. At 100 % text every width keeps the two columns. */
++.settings-card { container-type: inline-size; }
++@container (max-width: 16em) {
++  dl.kv { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
++  dl.kv dt:not(:first-child) { margin-top: 8px; }
++}
++/* A code chip (the build hash) breaks where its column ends, the last resort if even the stacked value can't hold it. */
++.kv-code { font: var(--fs-small) var(--mono); overflow-wrap: anywhere; }
+ ul.conns { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+ ul.conns > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+ ul.conns > li:first-child { border-top: 0; padding-top: 0; }
+diff --git a/src/ui/showcase.css b/src/ui/showcase.css
+index 3cd9593..a6f677a 100644
+--- a/src/ui/showcase.css
++++ b/src/ui/showcase.css
+@@ -186,7 +186,11 @@
+   .showcase-story, .review-section { grid-template-columns: 1fr; }
+ }
+ @media (max-width: 760px) {
+-  .showcase-nav { grid-template-columns: 1fr auto; }
++  /* On a phone the header is the lockup and Studio, wrapping by their words: where both can't share the row (200 %
++     text), Studio takes a second row at the right, as the brand header's actions do, instead of running past the
++     window. The block padding keeps a wrapped header off its edges; one row stays 64 px. */
++  .showcase-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; row-gap: 8px; padding-block: 8px; }
++  .showcase-nav > div:last-child { margin-left: auto; }
+   .showcase-project { display: none; }
+   .comment-list article > button { min-height: 32px; }
+ }
+diff --git a/tests/e2e/visual-bar.spec.ts b/tests/e2e/visual-bar.spec.ts
+index 7c792e4..809e474 100644
+--- a/tests/e2e/visual-bar.spec.ts
++++ b/tests/e2e/visual-bar.spec.ts
+@@ -1149,6 +1149,42 @@ test("200 % text reflows Studio, Projects and the brand pages instead of squeezi
+   }
+ });
+ 
++test("at 200 % text no page scrolls sideways or leaves a control past the window's edge, at 390 and 768 as at every width", async ({ page }) => {
++  // SX-38 (round-4 cross-suite): with the text doubled, at 390 Projects scrolled sideways by 45 px (its filter row),
++  // the Showcase by 77 px (its header's Studio button) and Settings by 41 px (About's build hash); at 768 Identity did
++  // by 236 px (its header's actions and its two lockup specimens). The story page clips its overflow, so there the
++  // same header cut Open workspace at 768, its footer cut Identity at 390 and About at 1024: no scroll, out of reach.
++  const { width } = page.viewportSize()!;
++  const widths = width <= 760 ? [width, 390] : width < 1100 ? [768] : [1024, 1440];
++  for (const at of widths) {
++    await page.setViewportSize({ width: at, height: at <= 760 ? 844 : 1000 });
++    for (const route of ["/projects", "/studio", "/showcase", "/identity", "/", "/settings"]) {
++      await page.goto(route);
++      await page.locator("#main-content").waitFor();
++      await page.evaluate(async () => { await document.fonts.ready; });
++      await doubleText(page);
++      const where = `${route} at ${at} px with the text doubled`;
++      const found = await page.evaluate(() => {
++        const edge = document.documentElement.clientWidth;
++        // A control in a sideways scroller (the phone rail, a timeline) is reached by scrolling that box.
++        const inScroller = (element: Element) => {
++          for (let node = element.parentElement; node && node !== document.body; node = node.parentElement) {
++            if (/auto|scroll/.test(getComputedStyle(node).overflowX)) return true;
++          }
++          return false;
++        };
++        const past = [...document.querySelectorAll("a[href], button, input, select, textarea, summary")].filter((element) => {
++          const box = element.getBoundingClientRect();
++          return box.width > 1 && box.height > 1 && !element.closest("[popover], [hidden]") && box.right > edge + 0.5 && !inScroller(element);
++        }).map((element) => `"${(element.getAttribute("aria-label") ?? element.textContent ?? "").trim().replace(/\s+/g, " ")}" ends at ${Math.round(element.getBoundingClientRect().right)}`);
++        return { sideways: document.documentElement.scrollWidth - edge, past };
++      });
++      expect.soft(found.sideways, `${where}: no sideways scroll`).toBeLessThanOrEqual(0);
++      expect.soft(found.past, `${where}: every control inside the window`).toEqual([]);
++    }
++  }
++});
++
+ test("the inspector's Editing directions is a card label, and a brief with no anchors says what to do instead of an empty card", async ({ page }) => {
+   await page.goto("/studio");
+   const heading = page.locator(".st-inspector h3", { hasText: "Editing directions" });
